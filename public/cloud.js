@@ -1,5 +1,9 @@
+/*
+ * Sincronização entre a cópia local e o servidor. Alterações aguardam envio
+ * por loja e usam revisões para detectar edições feitas em outra sessão.
+ */
 (function () {
-  const selectedStore = localStorage.getItem('kingdom-store') || '';
+  const selectedStore = window.avalonStorage.getItem('kingdom-store') || '';
   const pendingKey =
     'duel-arena-cloud-pending-v1' + (selectedStore ? ':' + selectedStore : '');
   const revisions = new Map(),
@@ -13,7 +17,7 @@
   try {
     pending = Object.assign(
       Object.create(null),
-      JSON.parse(localStorage.getItem(pendingKey) || '{}'),
+      JSON.parse(window.avalonStorage.getItem(pendingKey) || '{}'),
     );
   } catch {}
   const conflicts = new Set();
@@ -31,7 +35,7 @@
   };
   function persist() {
     try {
-      localStorage.setItem(pendingKey, JSON.stringify(pending));
+      window.avalonStorage.setItem(pendingKey, JSON.stringify(pending));
     } catch {
       status('Não foi possível manter a cópia local. Exporte um backup.', true);
     }
@@ -63,6 +67,8 @@
     }
     return body;
   }
+  // Envie uma alteração por vez. Um conflito interrompe a fila para que
+  // a pessoa possa conferir as versões antes de perder alguma correção.
   async function flush() {
     if (!ready || running || conflict) return;
     if (!Object.keys(pending).length) {
@@ -84,6 +90,7 @@
         });
         revisions.set(id, data.revision);
         known.set(id, payload);
+        // Só remove a pendência se ela não mudou enquanto a requisição estava em voo.
         if (pending[id] && JSON.stringify(pending[id].event) === payload)
           delete pending[id];
         else if (pending[id]) pending[id].revision = data.revision;
@@ -194,7 +201,7 @@
       );
       const link = document.createElement('a');
       link.href = url;
-      link.download = 'duelist-kingdom-antes-de-resolver-conflito.json';
+      link.download = 'avalon-antes-de-resolver-conflito.json';
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       for (const id of conflicts) delete pending[id];

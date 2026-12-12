@@ -1,3 +1,6 @@
+/*
+ * Entrada do aplicativo: escolha de perfil e jogo antes de abrir o portal.
+ */
 (function () {
   const roles = document.getElementById('roleStep'),
     games = document.getElementById('gameStep');

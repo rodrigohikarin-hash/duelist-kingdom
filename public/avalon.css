@@ -1,0 +1,113 @@
+/* Marca compartilhada; mantenha o subtítulo legível nos quatro portais. */
+/* Carregado após os temas dos jogos: a paleta Avalon unifica apenas o modo claro.
+ * As ilustrações (--world-art) e as variáveis do modo escuro ficam preservadas.
+ */
+:root[data-theme='light'],
+:root:not([data-theme]) {
+  color-scheme: light;
+  --avalon-navy: #142b35;
+  --avalon-gold: #d6b66d;
+  --bg: #e9f0f2;
+  --surface: #f9fcfd;
+  --surface-raised: #ffffff;
+  --input: #ffffff;
+  --header: #f9fcfdf2;
+  --ink: #142b35;
+  --muted: #526d7b;
+  --metal: #526d7b;
+  --line: #c4d2d8;
+  --soft: #dce6e9;
+  --green: #d6b66d;
+  --accent: #795c1f;
+  --accent-ink: #ffffff;
+  --accent-soft: #f4ecd6;
+  --accent-border: #b3985d;
+  --shadow: 0 10px 32px #142b350c;
+  --tie: #795c1f;
+  --world-shade: #142b35;
+  --world-trim: #d6b66d;
+  --world-glow: #77909b20;
+  --hero-sky: #dcecf0;
+  --hero-horizon: #9baeb5;
+  --hero-ground: #526d7b;
+  --hero-ink: #142b35;
+  --hero-muted: #526d7b;
+  --hero-gear: #b3985d;
+  --hero-sword: #77909b;
+  --hero-edge: #f0db9f;
+  --hero-glow: #d6b66d;
+}
+html[data-theme='light'] .brand {
+  color: var(--avalon-navy);
+}
+html[data-theme='light'] .primary,
+html[data-theme='light'] .shop-tabs button.primary {
+  background: var(--avalon-gold);
+  color: var(--avalon-navy);
+  border-color: #9c7a32;
+}
+html[data-theme='light'] .primary:hover,
+html[data-theme='light'] .shop-tabs button.primary:hover {
+  background: #e7cc8e;
+  color: var(--avalon-navy);
+}
+html[data-theme='light'] input,
+html[data-theme='light'] select,
+html[data-theme='light'] textarea {
+  border-color: #77909b;
+  accent-color: #795c1f;
+}
+html[data-theme='light'] .entry-games a[data-world-card] {
+  --card-accent: #d6b66d;
+}
+.brand .brand-words {
+  font-size: 27px;
+  line-height: 1.05;
+  letter-spacing: 2px;
+  min-width: 0;
+}
+.brand .brand-words > span {
+  display: block;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.2px;
+  margin-top: 5px;
+  max-width: 180px;
+  white-space: normal;
+}
+.brand > img,
+.brand .sigil img {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+.brand .sigil {
+  display: flex;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+}
+.entry-header,
+.player-space header,
+.league-space header {
+  height: auto;
+  min-height: 86px;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-block: 18px;
+}
+@media (max-width: 600px) {
+  .brand .brand-words {
+    font-size: 24px;
+  }
+  .brand .brand-words > span {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  .brand > img,
+  .brand .sigil,
+  .brand .sigil img {
+    width: 40px;
+    height: 40px;
+  }
+}

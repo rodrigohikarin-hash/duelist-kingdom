@@ -1,0 +1,64 @@
+AVALON WEB — OITO JOGOS
+Atualização de 10/12/2026, usando os perfis da edição Windows 2.22.
+
+MODALIDADES
+Yu-Gi-Oh!, Pokémon, One Piece, Lorcana, Digimon, Magic: The Gathering,
+Riftbound e Gundam Card Game.
+
+Os perfis individuais de Magic, Riftbound e Gundam foram portados do
+aplicativo: formatos, pontos, emparceiramento suíço, desempates, tempos e
+Top Cut. A criação exige a referência ao regulamento anunciado do evento.
+
+MAGIC
+Individual Bo3. Placar de jogos A/B/empatados registrado junto ao resultado.
+Vitória/bye 3, empate 1, derrota 0. Desempates OMW%, GWP%, OGW%, com piso
+de 0,33 nos percentuais individuais. Bye conta como 2–0 para o percentual
+de jogos e não cria um adversário fictício. Mínimo de oito participantes.
+Rodada cronometrada de pelo menos 40 minutos; padrão 50. Corte recomendado
+90, final sem limite. A tabela base usa o Apêndice E para as faixas
+suportadas; 5–8 Premier e playoffs com draft não são representados como
+um suíço genérico. Use o plano e o regulamento específicos do evento.
+Fonte: MTR efetivo em 27/02/2026, listado no WPN em 10/12/2026.
+https://wpn.wizards.com/en/rules-documents
+https://media.wizards.com/ContentResources/WPN/MTG_MTR_2026_Feb27_EN.pdf
+
+RIFTBOUND
+Individual Bo3, suíço padrão de 60 minutos, eliminatórias sem tempo
+recomendado. Desempates OMW%, GWP%, OGW%. O organizador anuncia uma das
+mesmas convenções operacionais do Windows: vitórias sem piso, ou pontos
+com piso de 33%. A escolha não é apresentada como fórmula universal da
+Riot. O plano de rodadas e corte exige regulamento específico.
+Empates completos podem ter posições homologadas por sorteio, com ordem
+e registro salvos; o sorteio nunca altera o resultado de uma partida.
+Fonte: Rules Hub, Tournament Rules listado com atualização de 09/10/2026.
+https://playriftbound.com/en-us/rules-hub/
+
+GUNDAM
+Individual presencial: suíço Bo1 de 30 minutos + 5 extras; corte Bo3 de
+60 minutos + 10; final sem limite. Arbitragem administra as extensões.
+Pontos 3/1/0. Desempates MW% excluindo byes e OMW%, piso de 0,33.
+O organizador anuncia rodadas fixas ou encerramento com único invicto.
+Na segunda opção, após uma rodada completa com um único invicto, novas
+rodadas ficam bloqueadas; a quantidade efetivamente disputada é salva.
+Empates completos seguem a homologação existente no Windows: confronto
+direto para dois empatados quando aplicável; nos demais casos, sorteio
+de posição registrado pela organização, sem mudar partidas.
+Fonte: Organized Play Tournament Rules Manual disponibilizado no portal.
+https://www.gundam-gcg.com/en/rules/
+https://www.gundam-gcg.com/en/pdf/floor_rule_en.pdf?261016=
+
+INTEGRAÇÃO
+- Seleção inicial e abas do organizador incluem as oito modalidades.
+- Loja, estoque, ranking mensal e histórico reconhecem os três novos IDs.
+- Magic/Riftbound exigem resultado coerente com o placar por jogos.
+- A dupla confirmação compara também os placares; divergências vão ao juiz.
+- Juiz pode corrigir placares sem alterar cadastro ou pareamentos.
+- Diretrizes anunciadas ficam fixas depois do início do evento.
+- Top Cut não acrescenta pontos ao ranking mensal da liga.
+- Planos, resultados, placares e homologações acompanham o JSON e o banco.
+- Os dados de teste usados na conferência do navegador ficaram somente
+  na prévia local. A publicação não acrescenta torneios de demonstração.
+
+As regras compartilhadas ficam em lib/game-rules.mjs, lib/swiss-core.mjs,
+lib/top-cut.mjs e lib/ranking.mjs. scripts/sync-core.mjs mantém as cópias
+do navegador iguais às usadas pelo servidor.

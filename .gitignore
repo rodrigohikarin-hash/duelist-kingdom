@@ -44,15 +44,7 @@ yarn-error.log*
 # OS metadata
 .DS_Store
 
-# Desktop builds and local test runtime
-/kingdom-windows-build/
-/desktop/node_modules/
-/desktop/dist/
-/test-runtime/
-*.exe
-*.7z
-*.db
-*.sqlite
-*.sqlite3
-*.key
-
+# Local-only test data
+/Dados-de-teste/
+/Navegador-de-teste/
+/fixtures/

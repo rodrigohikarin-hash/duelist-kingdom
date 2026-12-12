@@ -1,0 +1,109 @@
+TDF / XML — AVALON WINDOWS 2.3
+
+COMO IMPORTAR
+Selecione a loja e o jogo de destino. Abra Arquivo > Importar torneio TDF / XML.
+Escolha o arquivo, confira os participantes, partidas, resultados e avisos na
+prévia e pressione Confirmar. Cancelar a prévia não grava nada.
+O torneio é criado na loja selecionada e aberto na área Torneios.
+
+COMPATIBILIDADE
+.tdf é uma extensão, não uma garantia de um esquema XML único. Esta edição
+suporta o esquema documentado abaixo. Não afirma compatibilidade automática
+com KTS, TOM ou outros exportadores sem uma amostra do respectivo arquivo.
+Estruturas desconhecidas são recusadas para evitar perda silenciosa de dados.
+Um arquivo real do programa de origem permite desenvolver um adaptador próprio.
+Veja examples/torneio-completo.tdf (dados fictícios).
+
+ESTRUTURA
+Raiz: <tdf version="1"><tournament ...>...</tournament></tdf>
+Também aceita <tournament ...> ou <event ...> diretamente.
+Cada arquivo contém um único torneio. Nomes de elementos/atributos são
+comparados sem diferenciar maiúsculas/minúsculas e por nome local do XML.
+Campos escalares podem ser atributos ou elementos-filhos contendo texto.
+Valores conflitantes são recusados.
+
+CAMPOS DO TORNEIO
+id: identificador estável de origem. Não repita IDs entre torneios distintos.
+Sem id, gera um identificador a partir do conteúdo normalizado. Arquivos sem
+id e com conteúdo alterado são eventos distintos: preserve um id de origem.
+name, location, date (AAAA-MM-DD), rounds (1 a 20): obrigatórios.
+game: yugioh, pokemon, onepiece, lorcana ou digimon; deve coincidir com o jogo
+selecionado no aplicativo.
+time: HH:mm, padrão 14:00.
+format: formato exato do jogo (ex.: Advanced para Yu-Gi-Oh!, Standard para
+Pokémon); ausente usa o primeiro formato cadastrado no jogo.
+capacity: 4 a 2048; ausente usa o número de participantes, com mínimo 4.
+roundMinutes: 5 a 180; ausente usa o tempo padrão do jogo.
+status: open (inscrições), live (em andamento), done (encerrado).
+Ausente fica open sem partidas ou live com partidas; nunca encerra por dedução.
+structure: swiss ou swiss-cut (padrão swiss).
+Todos os padrões aplicados aparecem como avisos na prévia.
+
+PARTICIPANTES
+<players><player id="p1" name="Nome" rankingId="ID-01" /></players>
+id é obrigatório para preservar referências das partidas.
+name pode ser substituído por firstName e lastName.
+rankingId é opcional e vincula o jogador entre eventos no ranking mensal.
+Não usa nomes iguais como identidade. IDs de ranking repetidos são recusados.
+
+PARTIDAS
+<matches><match round="1" table="1" a="p1" b="p2" result="a"
+ phase="swiss" /></matches>
+a e b referenciam os IDs locais dos participantes. Sem b para bye.
+result: a, b, draw, double, bye, void ou vazio (pendente).
+A/B são lados da mesa, não códigos numéricos de outros programas.
+draw: empate, somente nos jogos que permitem empate.
+double: derrota dupla, somente Yu-Gi-Oh! (a final exige vencedor).
+bye e void dependem da modalidade e da fase; seguem as regras do sistema.
+phase: swiss ou cut (padrão swiss).
+Alternativa: <roundList><round number="1"><match table="1" a="p1"
+b="p2" result="a" /></round></roundList>. Não misturar com matches.
+
+TOP CUT
+structure="swiss-cut" exige:
+<cutPlan profile="event" expectedPlayers="4" size="2" minutes="50"
+ finalMinutes="50" reference="Regulamento específico anunciado" />
+Se o corte já começou, incluir os classificados na ordem homologada:
+<cutSeeds><seed player="p1"/><seed player="p3"/></cutSeeds>
+cutApproval no torneio contém o texto de homologação (mínimo 3 caracteres).
+As partidas do corte usam phase="cut", iniciando na rodada rounds + 1.
+Seeds, chave fixa, progressão e final passam pela validação existente.
+
+PROTEÇÃO DOS DADOS
+Importação validada e atômica. IDs existentes não são sobrescritos nem somados
+novamente. Jogos divergentes, resultados desconhecidos, referências inválidas,
+mesas duplicadas e dados inconsistentes são recusados.
+Torneios done entram no ranking do jogo/mês; live e open não entram.
+O importador não traz estoque, créditos, autenticação ou configurações de loja.
+Limite: 10 MB, 2048 jogadores, 20480 partidas, profundidade XML 32.
+DTD/entidades externas são proibidas; o XML não busca conteúdo na rede.
+UTF-8 e UTF-16 seguem a declaração/BOM; outras codificações XML seguem o leitor
+nativo. Preserve a declaração de codificação do arquivo original.
+
+ADAPTADOR POKÉMON TDF 1.84 — VERSÃO 2.6
+Reconhece a estrutura tournament/data/players/pods/standings do arquivo
+fornecido Celadon Niver Cris.tdf, gametype TRADING_CARD_GAME.
+A interface seleciona Pokémon ao abrir este tipo de arquivo.
+Importa históricos concluídos (stage 5), com um grupo de pareamento suíço e
+classificação final completa. Múltiplos grupos ou cortes de origem não são
+convertidos por este adaptador: são recusados com mensagem explicativa.
+Datas MM/DD/AAAA são convertidas para AAAA-MM-DD. Não interpreta 11/12 como
+dezembro: neste formato significa 12 de novembro.
+userid vincula partidas e ID do ranking; firstname/lastname compõem o nome.
+Outcome 1 = vitória A, 2 = vitória B, 3 = empate, 5 = bye.
+Resultados pendentes e códigos desconhecidos são recusados.
+Byes da mesa 0 recebem uma mesa livre na mesma rodada para compatibilidade
+com o cadastro do Avalon, mantendo jogador, resultado e pontuação.
+A desistência é preservada com a rodada registrada na origem; não cria
+resultados ou derrotas nas rodadas não disputadas.
+As posições de standings são preservadas por categoria numérica de origem.
+A tabela do evento e as imagens identificam essas categorias. Estatísticas
+de partidas são calculadas pelo Avalon; a posição do evento vem do arquivo.
+O ranking mensal continua agregando pontos dos participantes entre categorias,
+conforme as regras locais do Avalon. Não reproduz o ranking oficial Pokémon.
+O formato Standard é um padrão explícito: o arquivo não identifica o formato.
+O histórico é somente para consulta, ranking e imagens, preservando os dados
+de origem; não pode ser reaberto para alterações pelo editor de torneios.
+O identificador estável evita duplicações ao importar o mesmo evento novamente.
+Dados de nascimento e identificação pessoal do organizador não são gravados.
+O arquivo original permanece inalterado. A prévia permite revisar e cancelar.

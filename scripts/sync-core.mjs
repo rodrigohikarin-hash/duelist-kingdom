@@ -3,7 +3,11 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+// lib/ é a origem das regras. public/ recebe cópias para os imports do navegador.
+// Inclua aqui novos módulos que precisem funcionar nos dois ambientes.
 export const sharedModules = [
+  ['game-rules.mjs', 'game-rules.mjs'],
+  ['final-ties.mjs', 'final-ties.mjs'],
   ['swiss-core.mjs', 'swiss-core.mjs'],
   ['ranking.mjs', 'ranking-core.mjs'],
   ['monthly-titles.mjs', 'monthly-titles.mjs'],

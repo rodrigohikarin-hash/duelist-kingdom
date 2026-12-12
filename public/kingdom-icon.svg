@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#29203f"/><g color="#efd28a" transform="translate(3 3) scale(.875)"><path d="M5 17l9 7 10-15 10 15 9-7-5 22H10z" fill="none" stroke="currentColor" stroke-width="2.4"/><g transform="translate(17 23) scale(.58)" fill="currentColor"><path d="M12 1l3.2 6.5 7.2 1-5.2 5.1 1.2 7.2-6.4-3.4-6.4 3.4 1.2-7.2L1.6 8.5l7.2-1z"/></g><path d="M12 43h24" stroke="currentColor" stroke-width="2.4"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" fill="none">
+  <title>Avalon — espada na pedra</title>
+  <rect width="64" height="64" rx="15" fill="#142B35"/>
+  <circle cx="32" cy="31" r="24" stroke="#D6B66D" stroke-opacity=".28"/>
+  <path d="m11 55 6-10 11-4 12 3 9 7 4 8H15z" fill="#77909B" stroke="#AABBC0" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="m17 45 11-4 5 10-7 8H15l-4-4z" fill="#9BAEB5"/>
+  <path d="m33 51 7-7 9 7 4 8H26z" fill="#526D7B"/>
+  <path d="m33 49 3 5-2 5m-1-10-5 3-4-2m9-1 5-2" stroke="#203F4D" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M28.5 24h7l-1 23-2.5 5-2.5-5z" fill="#DCECF0" stroke="#94ABB4" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M32 25v23l2-3 .8-20z" fill="#8BA8B6"/>
+  <path d="M29 11h6v12h-6z" fill="#294653" stroke="#D6B66D" stroke-width="1.5"/>
+  <path d="m30 14 4 2m-4 2 4 2" stroke="#D6B66D" stroke-width="1.2"/>
+  <path d="m21 22 4-2 7 2 7-2 4 2-1 4-10-1-10 1z" fill="#D6B66D" stroke="#F0DB9F" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="m32 5 4 4-4 4-4-4z" fill="#E9CC86" stroke="#F0DB9F"/>
+  <path d="M18 59h30" stroke="#C8D6D9" stroke-opacity=".5" stroke-linecap="round"/>
+</svg>

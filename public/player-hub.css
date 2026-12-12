@@ -1,0 +1,152 @@
+.player-hub {
+  scroll-margin-top: 5rem;
+  margin: 2rem 0;
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.player-hub h2 {
+  font-size: 1.8rem;
+}
+.player-hub button {
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--surface);
+  cursor: pointer;
+  font: inherit;
+  min-height: 44px;
+}
+.player-hub a {
+  color: var(--accent);
+}
+.player-hub h3 {
+  font-size: 1.2rem;
+  margin: 0.2rem 0 1rem;
+}
+.player-hub p {
+  font-size: 1rem;
+}
+.hub-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 1rem;
+  align-items: end;
+  margin: 1.2rem 0;
+}
+.hub-filters label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 1rem;
+}
+.hub-filters input,
+.hub-filters select,
+.hub-filters button {
+  width: 100%;
+  min-height: 44px;
+  font-size: 1rem;
+}
+.hub-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+}
+.hub-card {
+  padding: 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+.hub-card .hub-balance {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0.2rem 0;
+}
+.hub-card dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.hub-card dt {
+  color: var(--muted);
+}
+.hub-card dd {
+  margin: 0;
+  font-weight: 600;
+}
+.hub-card .hub-cancelled {
+  color: var(--muted);
+  font-weight: 700;
+}
+.hub-description {
+  white-space: pre-wrap;
+}
+.hub-calendar-scroll {
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+.hub-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(95px, 1fr));
+  min-width: 665px;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.hub-day,
+.hub-weekday {
+  padding: 0.6rem;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.875rem;
+}
+.hub-day {
+  min-height: 85px;
+}
+.hub-day a {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  margin: 0.5rem 0;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.hub-weekday {
+  font-weight: 700;
+  background: var(--bg);
+}
+.hub-error {
+  color: var(--danger, #c33);
+}
+.player-space nav a span {
+  font-size: 0.875rem;
+}
+@media (max-width: 900px) {
+  .hub-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .player-hub {
+    padding: 1rem;
+  }
+  .player-hub .section-head {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+}
+@media (max-width: 520px) {
+  .hub-filters {
+    grid-template-columns: 1fr;
+  }
+  .hub-card dl {
+    grid-template-columns: 1fr;
+  }
+  .player-hub {
+    padding: 0.85rem;
+  }
+}

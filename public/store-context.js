@@ -1,5 +1,9 @@
+/*
+ * Contexto da loja selecionada no navegador. Este estado orienta a navegação;
+ * a API ainda precisa conferir o vínculo da conta com a loja.
+ */
 (function () {
-  const id = localStorage.getItem('kingdom-store');
+  const id = window.avalonStorage.getItem('kingdom-store');
   window.kingdomStore = id || '';
   const playerLink = document.querySelector('.space-switch a:last-child');
   if (playerLink)

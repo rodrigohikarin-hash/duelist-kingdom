@@ -7,52 +7,36 @@
       name="description"
       content="Organize torneios de Yu-Gi-Oh!, Pokémon, One Piece, Lorcana e Digimon. Eventos, duelistas, mesas e regras em um só lugar."
     />
-    <title>Duelist Kingdom • Central de torneios</title>
-    <meta name="theme-color" content="#f5f0e8" />
+    <title>Avalon Tournament Store Manager • Central de torneios</title>
+    <meta name="theme-color" content="#e9f0f2" />
     <script src="theme.js"></script>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="ubw.css" />
     <link rel="stylesheet" href="kingdom.css" />
     <link rel="stylesheet" href="polish.css" />
     <link rel="stylesheet" href="player.css" />
-    <link rel="icon" href="kingdom-icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="avalon-icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/top-cut.css" />
     <link rel="stylesheet" href="/game-worlds.css" />
     <script src="/game-worlds.js"></script>
+    <link rel="stylesheet" href="/avalon.css" />
+    <link rel="stylesheet" href="/extra-games.css" />
   </head>
   <body>
     <aside>
       <a class="brand" href="#">
         <span class="sigil" aria-hidden="true">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="48"
-            height="48"
-            viewBox="0 0 48 48"
-          >
-            <path
-              d="M5 17l9 7 10-15 10 15 9-7-5 22H10z"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.4"
-            />
-            <g transform="translate(17 23) scale(.58)" fill="currentColor">
-              <path
-                d="M12 1l3.2 6.5 7.2 1-5.2 5.1 1.2 7.2-6.4-3.4-6.4 3.4 1.2-7.2L1.6 8.5l7.2-1z"
-              />
-            </g>
-            <path d="M12 43h24" stroke="currentColor" stroke-width="2.4" />
-          </svg>
+          <img src="/avalon-icon.svg" width="44" height="44" alt="" />
         </span>
         <span class="brand-words">
-          DUELIST
-          <span>KINGDOM</span>
+          AVALON
+          <span>Tournament Store Manager</span>
         </span>
       </a>
       <div class="edition">
         <span id="activeGameLabel">YU-GI-OH! TRADING CARD GAME</span>
       </div>
-      <div class="forge-mark">REINO DOS DUELISTAS</div>
+      <div class="forge-mark">TORNEIOS · LOJA · COMUNIDADE</div>
       <small>ESPAÇO DO ORGANIZADOR</small>
       <nav>
         <button class="active" data-view="events">
@@ -185,6 +169,39 @@
         >
           <span class="game-glyph" aria-hidden="true">▧</span>
           Digimon
+        </button>
+        <button
+          id="game-magic"
+          role="tab"
+          aria-selected="false"
+          aria-controls="gameWorkspace"
+          data-game="magic"
+          tabindex="-1"
+        >
+          <span class="game-glyph" aria-hidden="true">✧</span>
+          Magic: The Gathering
+        </button>
+        <button
+          id="game-riftbound"
+          role="tab"
+          aria-selected="false"
+          aria-controls="gameWorkspace"
+          data-game="riftbound"
+          tabindex="-1"
+        >
+          <span class="game-glyph" aria-hidden="true">◇</span>
+          Riftbound
+        </button>
+        <button
+          id="game-gundam"
+          role="tab"
+          aria-selected="false"
+          aria-controls="gameWorkspace"
+          data-game="gundam"
+          tabindex="-1"
+        >
+          <span class="game-glyph" aria-hidden="true">▣</span>
+          Gundam Card Game
         </button>
       </div>
       <main id="gameWorkspace" role="tabpanel" aria-labelledby="game-yugioh">
@@ -683,15 +700,14 @@
           </div>
         </section>
         <footer>
-          <span>◈ DUELIST KINGDOM</span>
+          <span>◈ AVALON TOURNAMENT STORE MANAGER</span>
           <span>
             Projeto independente, sem afiliação com os fabricantes. Jogos e marcas
             pertencem aos seus titulares.
           </span>
         </footer>
         <p class="ubw-credit">
-          Visual inspirado na saga Reino dos Duelistas de Yu-Gi-Oh! · Ilustração original
-          e projeto independente.
+          Avalon Tournament Store Manager · Ilustrações originais · Projeto independente.
         </p>
       </main>
     </div>

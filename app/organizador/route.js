@@ -1,6 +1,3 @@
 import html from '../arena.html?raw';
-export function GET() {
-  return new Response(html, {
-    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' },
-  });
-}
+import { protectedHtml } from '../../lib/protected-html.mjs';
+export const GET = request => protectedHtml(request,html);

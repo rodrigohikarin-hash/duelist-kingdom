@@ -1,0 +1,203 @@
+ÁREA DO JOGADOR ONLINE: consulte AREA-JOGADOR-ONLINE.txt. Créditos, rankings e calendário das lojas parceiras no mesmo site Avalon.
+
+AVALON TOURNAMENT STORE MANAGER — WINDOWS LOCAL 2.24.0
+
+INSTALAR
+Abra Avalon-Instalador-2.24.0-x64.exe. A instalação é feita apenas para o
+usuário Windows atual e cria atalhos no menu Iniciar e na área de trabalho.
+
+VERSÃO PORTÁTIL
+Extraia TODO o ZIP para uma pasta e abra Avalon Tournament Store Manager.exe.
+Mantenha as pastas core, migrations, runtime e assets ao lado do executável.
+Não é necessário instalar Node.js nem abrir um navegador.
+
+USO INICIAL
+Ao abrir, selecione um dos oito jogos pelos cartões ilustrados. Para voltar
+a essa tela, use Escolher jogo no menu ou na barra de gerenciamento.
+
+1. O aplicativo cria a loja local "Minha loja" no primeiro uso.
+2. Use Arquivo > Configurar loja para informar nome e endereço.
+3. Escolha o jogo no topo. Cadastre um torneio e dê dois cliques para abri-lo.
+4. Adicione os jogadores, usando uma linha por pessoa: nome | ID do ranking.
+5. Inicie o evento, cadastre mesas, registre resultados e encerre o torneio.
+6. Consulte o ranking pelo jogo e mês selecionados.
+7. Em Produtos e estoque, cadastre os produtos e suas primeiras entradas.
+8. Em Créditos de clientes, cadastre a pessoa e registre créditos/utilizações.
+
+MODALIDADES
+Pareamento manual nos cinco jogos. Suíço automático nos quatro outros jogos
+e em Yu-Gi-Oh! Suíço + Top Cut. Em Yu-Gi-Oh! suíço simples, use o modo manual.
+O Top Cut usa classificados homologados pela organização e chave fixa.
+Informe o regulamento específico do evento ao configurar um corte.
+O cronômetro é local, pode ser pausado e não é preservado ao fechar o programa.
+O ranking mensal soma pontos dos torneios encerrados; não calcula Elo.
+Derrota dupla somente em Yu-Gi-Oh!. A final eliminatória precisa de vencedor.
+
+DADOS E BACKUPS
+O banco fica em:
+%LOCALAPPDATA%\AvalonTournamentStoreManager\avalon.sqlite
+
+Os dados pertencem ao perfil Windows atual, inclusive na versão portátil.
+Use Arquivo > Backup completo do banco para transportar todos os dados.
+Para restaurar, selecione esse backup. A versão atual é preservada antes
+da restauração e o programa reinicia. Não copie um banco enquanto estiver
+aberto: use sempre a função de backup do aplicativo.
+
+O JSON importa/exporta SOMENTE torneios da loja selecionada. Cadastros já
+existentes não são substituídos. Estoque e carteiras exigem backup completo.
+A desinstalação preserva o banco de dados do perfil Windows.
+
+ESCOPO LOCAL
+Gestão local em Windows Forms; área do jogador online integrada com Microsoft WebView2.
+As regras JavaScript rodam em um processo Node.js incluído no pacote e
+conversam com a janela por canais locais, sem abrir um servidor HTTP.
+O SQLite está no computador. O programa funciona sem internet e não depende
+de Vercel, Sites, Turso ou Clerk. Não sincroniza automaticamente com o site.
+
+Não há portal remoto de jogadores, inscrições online, convites de equipe
+ou confirmação de resultados por celulares nesta edição local. O acesso
+é controlado pelo perfil Windows que executa o programa. O banco não possui
+senha própria; proteja a sessão do computador e seus arquivos de backup.
+
+Créditos e estoque têm extratos separados e movimentações manuais.
+Não há processamento de pagamentos, emissão fiscal ou consumo automático
+de créditos ao criar torneios. As regras precisam ser conferidas pela
+organização contra o regulamento vigente do evento.
+
+REQUISITOS
+Windows 10/11 de 64 bits, com .NET Framework 4.8 (presente no Windows atual).
+Runtime JavaScript incluído: Node.js 24.22.1, acompanhado de NODE-LICENSE.txt.
+Executável e instalador desta versão não possuem assinatura digital de editor.
+
+VALIDAÇÃO
+Testes locais cobrem os cinco jogos, classificação mensal, validação de
+resultados, estoque, créditos, persistência, backup, restauração e comunicação
+entre a interface nativa e o serviço JavaScript. A janela e suas abas foram
+renderizadas pelo teste nativo, sem acessar dados de produção.
+
+Projeto independente, sem afiliação com os fabricantes dos jogos.
+
+IMPORTAR TDF/XML
+Arquivo > Importar torneio TDF / XML. Confira a prévia antes de confirmar.
+Esquema suportado e exemplo: TDF-XML.txt e examples/torneio-completo.tdf.
+Arquivos de outros exportadores podem precisar de adaptação específica.
+
+DIVISÃO DA ARRECADAÇÃO
+Em Créditos do sistema, informe a arrecadação em reais e ajuste os percentuais
+para juiz, loja e premiação. Sugestão inicial: 10%, 30%, 60%.
+A soma deve ser 100%. Salvar divisão da loja preserva os percentuais e o valor
+informado como simulação da loja (compartilhada entre os jogos dessa loja).
+Restaurar sugestão repõe 10/30/60; pressione Salvar para persistir a mudança.
+O centavo residual é distribuído pelas maiores sobras para fechar o total.
+Esta ferramenta não efetua pagamentos nem movimenta os créditos dos clientes.
+
+IMAGENS PARA REDES SOCIAIS
+Ao encerrar um torneio pelo botão Encerrar, o programa atualiza os dados e gera
+as imagens do torneio e do ranking mensal referente à data do evento.
+As artes PNG têm 1440 x 1800 pixels (4:5), logo Avalon, nome da loja, nome do
+jogo, participantes, pontos, V/E/D, desempates ou títulos e páginas numeradas.
+A classificação completa é dividida em páginas com até 15 participantes.
+O Top Cut exibe seu campeão em destaque; a tabela é identificada como suíça.
+Empates e posições são preservados conforme a classificação calculada.
+As imagens ficam em Imagens/Avalon/Publicacoes, em uma pasta nova por geração.
+O resumo permite abrir essa pasta. A publicação nas redes é feita pelo usuário.
+Use Gerar imagens na aba Torneios para gerar novamente um evento encerrado.
+Após correções ou novos torneios, gere imagens novas para atualizar o ranking.
+Se a gravação das imagens falhar, o torneio continua encerrado; tente gerar
+novamente. A exportação não modifica pontuações, estoque nem créditos.
+
+TDF POKÉMON DO PROGRAMA DE ORIGEM
+A versão 2.6 reconhece o esquema do arquivo Celadon Niver Cris.tdf.
+Importar torneio TDF / XML seleciona Pokémon automaticamente e exibe a prévia.
+Históricos concluídos com suíço e sem corte de origem são suportados.
+Categorias, posições de origem, byes e desistências são preservados.
+Veja os limites e detalhes do adaptador em TDF-XML.txt.
+
+PONTOS MENSAIS EM DOBRO (2.7)
+Ao importar TDF/XML, escolha Normal (1x) ou Dobrar pontos mensais (2x).
+A prévia identifica a opção antes de confirmar. Cancelar não grava dados.
+Em JSON, a opção padrão mantém o multiplicador original; Dobrar aplica 2x
+sem acumular bônus (um evento 2x nunca vira 4x).
+O bônus vale apenas para pontos da fase suíça no ranking mensal:
+vitória/bye 6, empate 2 nos jogos que permitem, derrota 0.
+Vitórias, empates, derrotas, desempates e posições do evento ficam originais.
+Eventos sem opção usam 1x. Torneios em andamento não entram no ranking.
+A coluna Pontos mensais identifica os eventos 1x/2x, inclusive nas imagens.
+O multiplicador fica no torneio e é preservado no JSON e no backup SQLite.
+Reimportar um evento existente não muda sua opção nem duplica resultados.
+
+PREMIAÇÃO X–1 REMOVIDA (2.14)
+O modo automático X–1 foi retirado da interface e do serviço local.
+Créditos e extratos anteriores permanecem preservados. Torneios já premiados
+continuam protegidos contra reabertura para não invalidar lançamentos antigos.
+A divisão percentual juiz/loja/prize e os créditos manuais continuam disponíveis.
+
+ILUSTRAÇÕES 2.10
+Os cartões Magic, Riftbound e Gundam agora usam Chandra chibi, a lâmina rúnica
+quebrada da Riven e um robô Gundam chibi. Os PNGs transparentes estão em
+assets/games. Os fundos anteriores permanecem no aplicativo.
+
+ARTE RIFTBOUND 2.11
+O cartão Riftbound usa uma nova ilustração baseada na carta Blade of the Exile
+(RAD-150): lâmina escura, bordas metálicas e runas verde-amareladas angulares.
+Fundo transparente, enquadramento adaptado ao formato da arma. A imagem está
+em assets/games/riftbound.png; a referência e o prompt estão no mesmo diretório.
+
+USO SEM ATIVAÇÃO (2.19)
+O programa não exige código de ativação nem limita torneios por jogo.
+
+CATÁLOGO DE PRODUTOS (2.13)
+Produtos e estoque > Catálogo de produtos: 249 referências, 15 categorias,
+filtros PR/AM, bebidas e Pokémon TCG. Consulte CATALOGO-PRODUTOS.txt.
+Novos cadastros inativos, sem inventar preço ou estoque; importar novamente
+preserva os dados existentes. Oferta de embalagens no AM a confirmar.
+
+
+PACOTE REDUZIDO (2.15)
+Arquivos de criação das imagens e exemplo de autoteste saíram da instalação.
+A atualização remove arquivos conhecidos que não são mais usados.
+O runtime Node usa compressão transparente NTFS quando disponível; seu conteúdo
+e hash não mudam. O banco de dados, licenças, backups e extratos são preservados.
+
+CRONÔMETRO AVALON (2.16)
+A tela de classificação do torneio mostra a logo de espada na pedra ao lado
+do tempo da rodada, com identificação Avalon e suporte aos temas claro/escuro.
+
+POSTAGENS PNG (2.17)
+Torneios > Gerar postagens PNG: selecione um evento encerrado para exportar
+a classificação do dia e o ranking mensal do mesmo jogo/mês.
+Ranking mensal > Gerar imagem do ranking: exporta somente o mês selecionado,
+sem precisar selecionar um torneio. Ambas preservam a classificação completa,
+com até 15 jogadores por página, logo Avalon e nome da loja.
+Visual tecnológico azul/dourado/ciano, PNG 1440x1800. Os arquivos ficam em
+Imagens/Avalon/Publicacoes; Abrir pasta das imagens facilita compartilhar.
+O programa não publica automaticamente em redes sociais.
+
+WEBSITE E SINCRONIZAÇÃO (2.18)
+Novo menu para conectar, enviar e receber dados da loja via HTTPS.
+Inclui estoque, créditos, extratos, jogadores e resultados, com revisão,
+backup e bloqueio de conflitos. Consulte CONEXAO-WEBSITE.txt.
+Depende da ativação do banco online e da publicação do painel Avalon Cloud.
+
+ATUALIZAÇÃO 2.19
+Exigência de chave de ativação e limite de torneios removidos.
+Torneios, estoque, saldos e extratos permanecem preservados.
+As chaves de conexão com o website continuam necessárias para proteger os dados online.
+
+
+CONTA ONLINE (2.24)
+Menu Conta online > Cadastro e login conecta ao servidor Duelist Kingdom.
+Organizadores entram com e-mail e senha ou se cadastram usando convite válido.
+A sessão pode ser protegida para o usuário Windows atual; a senha não é salva.
+Entrar e sair da conta não muda a loja, o estoque, os créditos nem os torneios locais.
+O uso offline continua disponível. A sincronização anterior permanece separada.
+O login Google no portal ainda depende da configuração do dono do backend.
+
+ATUALIZAÇÃO 2.21 — FOTO E CAPA DO JOGADOR
+Use Jogadores > Perfil: foto e capa, informe o ID do ranking e o nome. Na lista de participantes também existe o botão Perfil: foto e capa. Se o participante não tem ID do ranking, o perfil fica vinculado a esse torneio. Se tiver ID, o mesmo perfil pode ser reaberto em outros torneios da mesma loja.
+Escolha imagens JPEG ou PNG de até 5 MB. O programa faz recorte central (foto 512x512; capa 1536x512). Use Salvar perfil para confirmar as alterações ou Cancelar para descartá-las. As imagens são gravadas no banco local e acompanham o backup SQLite completo. O site usa armazenamento próprio: não há sincronização de imagens entre Windows e site.
+
+
+ATUALIZAÇÃO 2.24 — HISTÓRICO DE CONFRONTOS
+Use Jogadores > Histórico de confrontos ou o botão da lista de participantes. Escolha um jogador e, se quiser comparar, um adversário. O histórico reúne os resultados salvos de todos os meses do jogo e da loja selecionados. Mostra a quantidade de confrontos, as vitórias de cada lado, empates, derrotas duplas e quem venceu mais, com data, torneio, rodada, mesa e placar disponível. Byes e partidas sem resultado não contam. O ID do ranking une o jogador entre torneios; sem ID, a identidade fica restrita ao torneio. Correções nos resultados atualizam a consulta sem duplicar partidas. Os registros usam o banco existente e acompanham o backup completo; torneios importados sem partidas detalhadas não geram confrontos inventados.
+

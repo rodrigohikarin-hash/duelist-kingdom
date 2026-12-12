@@ -1,0 +1,6 @@
+.private/
+*.protected
+qa/
+build/
+node_modules/
+*.sqlite*

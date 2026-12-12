@@ -1,0 +1,81 @@
+AVALON 2.9 — MAGIC, RIFTBOUND E GUNDAM
+
+ESCOPO
+Perfis individuais 1×1 para gestão de torneios. Não são um simulador das
+cartas nem um sistema de validação de decklists. Commander multiplayer,
+2HG/equipes, Riftbound 2v2 e Gundam Team/Battle Royale não usam estes perfis.
+O anúncio e os documentos específicos do evento continuam prevalecendo.
+A configuração exige a referência ao regulamento anunciado do organizador.
+
+MAGIC: THE GATHERING
+Fonte: Magic Tournament Rules, vigência de 27/02/2026, disponível no WPN:
+https://wpn.wizards.com/en/rules-documents
+Perfil: individual Bo3. Formatos Standard, Pioneer, Modern, Legacy, Vintage,
+Sealed Deck e Booster Draft. O mínimo individual do perfil é 8 jogadores.
+Pontos: vitória/bye 3, empate 1, derrota 0.
+Registrar o placar por jogos: jogos vencidos por A, por B e jogos empatados.
+ID sem jogos disputados: 0–0–3, conforme MTR 2.5.
+Os resultados precisam ser coerentes com o placar; um corte não aceita empate.
+Desempates: OMW%, GWP%, OGW%. Piso de 0,33 nos percentuais individuais.
+MW% = pontos de partida / (3 x partidas disputadas), incluindo byes.
+GW% = (3 x jogos ganhos + jogos empatados) / (3 x jogos disputados).
+Bye conta como 2–0. Oponentes de bye não entram nas médias de adversários.
+Rodadas recomendadas: 50 min; mínimo cronometrado 40 min. Corte recomendado
+90 min, final sem limite. Turnos extras e situações de jogo são decididos
+pela arbitragem; o relógio do aplicativo não decide vencedores sozinho.
+A tabela do Apêndice E de Premier não é uma tabela universal para eventos
+locais: 9–16 Construído 5 rodadas/Top4, 17–32 5/Top8, 33–64 6/Top8,
+65–128 7/Top8, 129–226 8/Top8, 227–409 9/Top8, 410+ 10/Top8.
+Limited com draft no playoff tem exceções; 5–8 Premier usa eliminação direta,
+não um suíço fingindo ser Premier. Este aplicativo oferece suíço e suíço+corte
+fixo: esses eventos especiais exigem o regulamento/estrutura apropriados.
+
+RIFTBOUND
+Fonte: Tournament Rules, atualização de 09/10/2026, Rules Hub:
+https://playriftbound.com/en-us/rules-hub/
+Perfil: 1×1 Bo3, Standard Constructed, Sealed ou Draft.
+Tempo recomendado: suíço 60 min; eliminatórias sem limite de tempo.
+Registrar placares por jogos, inclusive os empatados. Empate de match não
+é permitido no corte. Derrota dupla não está habilitada neste perfil.
+Ordem de desempate (TR 409.2): OMW%, GWP%, OGW%.
+O documento define essa ordem, mas não detalha fórmula/piso dos percentuais
+ou uma tabela universal de rodadas/corte para todos os eventos. Por isso,
+a criação torna explícita a convenção operacional anunciada:
+- Vitórias / partidas e jogos, sem piso (padrão).
+- Pontos / pontos possíveis, com piso de 33%.
+A pontuação operacional da liga local usa vitória/bye 3, empate 1, derrota 0.
+A convenção e o plano de rodadas/corte devem constar no regulamento do evento;
+não se apresenta essa escolha operacional como fórmula universal da Riot.
+Após os três critérios, Resolver empates finais faz e salva um sorteio de
+posições conforme TR 409.3. Não sorteia resultados das partidas. Empates não
+homologados ficam visíveis como posições compartilhadas, para revisão.
+
+GUNDAM CARD GAME
+Fonte: Bandai Organized Play Tournament Rules Manual, disponível no portal:
+https://www.gundam-gcg.com/en/rules/
+Perfil presencial: suíço Bo1 de 30 min + 5 extras; corte Bo3 de 60 min + 10;
+final sem limite. As extensões são administradas pela arbitragem.
+Pontos: vitória/bye 3, empate 1, derrota 0. Derrota dupla não habilitada.
+Desempates TRM 5.4: MW% individual excluindo byes, depois média dos MW% dos
+adversários. Piso 0,33. Um bye não cria adversário fictício.
+Tabela de referência: 4–8: 3 rodadas/sem corte; 9–16: 4/Top2; 17–32: 5/Top4;
+33–64: 6/Top8; 65–128: 7/Top8; 129–256: 8/Top16; 257–512: 9/Top16;
+513–1024: 10/Top32; 1025–2048: 11/Top32.
+A criação exige anunciar rodadas fixas ou critério variável de único invicto.
+No perfil variável, após uma rodada completa com apenas um jogador que venceu
+todas as partidas, novas rodadas são bloqueadas e o suíço pode ser encerrado
+ou o corte iniciado. O total realizado é registrado sem mudar o plano original.
+Empates completos: Resolver empates finais aplica confronto direto quando há
+exatamente dois empatados e um vencedor identificável; nos demais casos
+registra sorteio de posições para homologação do organizador.
+
+INTEGRAÇÃO NO AVALON
+Os três jogos têm ranking mensal separado, importação no esquema XML Avalon,
+produtos/estoque, créditos, bônus mensal 2x e imagens.
+O modo de premiação automática X–1 foi removido na versão 2.14.
+O Top Cut não acrescenta pontos ao ranking mensal. Partidas e placares ficam
+preservados no backup SQLite e na exportação JSON. A importação XML dos novos
+jogos exige rulesReference. Riftbound exige percentageModel="wins" ou
+"points33". Gundam exige stopAtUndefeated="true" ou "false". Partidas resolvidas
+de Magic/Riftbound exigem gamesA, gamesB e gameDraws inteiros.
+IDs: magic, riftbound, gundam. As regras nativas ficam em overrides/.

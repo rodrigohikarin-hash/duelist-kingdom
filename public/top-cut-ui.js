@@ -1,4 +1,10 @@
+/*
+ * Formulários e apresentação do Top Cut. As regras da chave ficam em
+ * lib/top-cut.mjs; a cópia pública é sincronizada, não deve ser editada à mão.
+ */
 import { escapeOptionalHtml as esc } from './ui/dom.js';
+import { scoreEditor, bindScoreEditors } from './extra-games-ui.js';
+import { needsGameScore } from './game-rules.mjs';
 import {
   CUT_RULES,
   hasCut,
@@ -106,7 +112,12 @@ function wire(form, game, plan) {
     const base = q('cutProfile').value === 'base',
       rule = CUT_RULES[game];
     let message = rule.note;
-    if (game === 'pokemon' && base) {
+    if (
+      (game === 'pokemon' ||
+        game === 'riftbound' ||
+        (game === 'magic' && +q('expectedPlayers').value < 9)) &&
+      base
+    ) {
       q('cutProfile').value = 'event';
       return update();
     }
@@ -179,7 +190,10 @@ export function readCutForm(form, e) {
   return e;
 }
 export function canFinish(e) {
-  if (!hasCut(e)) return e.matches.every((m) => m.result);
+  if (!hasCut(e))
+    return ['magic', 'riftbound', 'gundam'].includes(e.game)
+      ? swissComplete(e)
+      : e.matches.every((m) => m.result);
   return swissComplete(e) && (!e.cutPlan.size || cutComplete(e));
 }
 export function renderCut(e, { container, save, notify }) {
@@ -391,27 +405,39 @@ export function renderCut(e, { container, save, notify }) {
                               `,
                             )
                             .join('')}${!['bye', 'void'].includes(m.result)
-                            ? /* HTML */ `
-                                <select
-                                  data-cut-result="${e.matches.indexOf(m)}"
-                                  aria-label="Resultado ${matchLabel(
-                                    e,
-                                    m,
-                                  )}, mesa ${m.table}"
-                                  ${e.status === 'done' ||
-                                  cut.some((next) => next.round > m.round)
-                                    ? 'disabled'
-                                    : ''}
-                                >
-                                  <option value="">Resultado pendente</option>
-                                  <option value="a">Vitória de ${esc(name(m.a))}</option>
-                                  <option value="b">Vitória de ${esc(name(m.b))}</option>
-                                  ${(e.game ?? 'yugioh') === 'yugioh' &&
-                                  m.round < e.rounds + Math.log2(e.cutPlan.size)
-                                    ? '<option value="double">Derrota dupla · ambos eliminados</option>'
-                                    : ''}
-                                </select>
-                              `
+                            ? needsGameScore(e)
+                              ? scoreEditor(
+                                  e,
+                                  m,
+                                  e.matches.indexOf(m),
+                                  e.status === 'done' ||
+                                    cut.some((next) => next.round > m.round),
+                                )
+                              : /* HTML */ `
+                                  <select
+                                    data-cut-result="${e.matches.indexOf(m)}"
+                                    aria-label="Resultado ${matchLabel(
+                                      e,
+                                      m,
+                                    )}, mesa ${m.table}"
+                                    ${e.status === 'done' ||
+                                    cut.some((next) => next.round > m.round)
+                                      ? 'disabled'
+                                      : ''}
+                                  >
+                                    <option value="">Resultado pendente</option>
+                                    <option value="a">
+                                      Vitória de ${esc(name(m.a))}
+                                    </option>
+                                    <option value="b">
+                                      Vitória de ${esc(name(m.b))}
+                                    </option>
+                                    ${(e.game ?? 'yugioh') === 'yugioh' &&
+                                    m.round < e.rounds + Math.log2(e.cutPlan.size)
+                                      ? '<option value="double">Derrota dupla · ambos eliminados</option>'
+                                      : ''}
+                                  </select>
+                                `
                             : ''}
                           <small>
                             ${m.result === 'double'
@@ -442,6 +468,7 @@ export function renderCut(e, { container, save, notify }) {
         save();
       };
     });
+    bindScoreEditors(container, e, save, notify);
     const last = cut.filter((m) => m.round === Math.max(...rounds));
     if (!cutComplete(e) && last.every((m) => m.result) && e.status === 'live' && !judge) {
       const b = document.createElement('button');

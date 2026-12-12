@@ -1,12 +1,19 @@
+/*
+ * Regras do ranking mensal e validação dos torneios recebidos pela API.
+ * Edite este arquivo; public/ranking-core.mjs é gerado por npm run sync:core.
+ */
 import { GAMES, gameOf, isSwiss, matchPoints } from './swiss-core.mjs';
+import { validateExtra } from './game-rules.mjs';
 import { monthlyTitle } from './monthly-titles.mjs';
 import { hasCut, swissMatches, validateCut } from './top-cut.mjs';
+// O mesmo ID liga a pessoa entre torneios; nomes iguais não bastam para isso.
 export function normalizeRankingId(value) {
   return typeof value === 'string' ? value.trim().toUpperCase() : '';
 }
 export function monthlyRanking(events, month, game = 'yugioh') {
   const totals = new Map();
   let unlinked = 0;
+  // Só torneios encerrados, do mês e do jogo selecionados entram na soma.
   const eligible = events.filter(
     (e) => e.status === 'done' && e.date.slice(0, 7) === month && gameOf(e) === game,
   );
@@ -14,6 +21,7 @@ export function monthlyRanking(events, month, game = 'yugioh') {
     const rows = new Map();
     for (const p of e.players) {
       const rankingId = normalizeRankingId(p.rankingId),
+        // Sem ID, mantenha a participação isolada para não unir pessoas por engano.
         key = rankingId || `unlinked:${e.id}:${p.id}`;
       if (!rankingId) unlinked++;
       let row = totals.get(key);
@@ -38,6 +46,7 @@ export function monthlyRanking(events, month, game = 'yugioh') {
       row.events++;
       rows.set(p.id, row);
     }
+    // O Top Cut define o campeão do evento, mas não acrescenta pontos ao mês.
     for (const m of swissMatches(e)) {
       if (!['a', 'b', 'double', 'draw', 'bye'].includes(m.result)) continue;
       for (const [id, side] of [
@@ -60,6 +69,8 @@ export function monthlyRanking(events, month, game = 'yugioh') {
       }
     }
   }
+  // Use posição individual para distribuir apenas quatro títulos especiais,
+  // mesmo quando várias pessoas compartilham a mesma pontuação.
   const limitedTitles = game === 'pokemon' || game === 'onepiece';
   const titleTiebreak = (a, b) =>
     b.wins - a.wins ||
@@ -84,6 +95,7 @@ export function monthlyRanking(events, month, game = 'yugioh') {
     });
   return { month, game, eventCount: eligible.length, unlinked, standings };
 }
+// Barreira do servidor: rejeita cadastros, partidas e chaves inconsistentes.
 export function validateEvent(e) {
   const fail = (message) => {
     throw new Error(message);
@@ -192,6 +204,7 @@ export function validateEvent(e) {
   }
   if (e.status === 'done' && e.matches.some((m) => !m.result))
     fail('Resolva as partidas pendentes antes de encerrar.');
+  validateExtra(e);
   validateCut(e);
   if (hasCut(e) && e.status === 'done' && !swissMatches(e).length)
     fail('Conclua o suíço antes de encerrar.');

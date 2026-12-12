@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 600" fill="none">
+  <title>Arquipélago inspirado em Hoenn</title>
+  <desc>Mapa ilustrado com continente verde a oeste, vulcão, florestas, cidades ligadas por rotas e ilhas no oceano a leste.</desc>
+  <defs>
+    <linearGradient id="ocean" x2="1" y2="1">
+      <stop stop-color="#23516C"/><stop offset="1" stop-color="#102C43"/>
+    </linearGradient>
+    <pattern id="waves" width="68" height="40" patternUnits="userSpaceOnUse">
+      <path d="M8 23q9 5 18 0m20-15q6 4 12 0" stroke="#88B3B3" stroke-opacity=".2" stroke-width="2" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="forest" width="24" height="22" patternUnits="userSpaceOnUse">
+      <path d="m12 2-8 13h5v4h6v-4h5z" fill="#345F52"/>
+      <path d="m12 3-5 9h5" fill="#5E8763"/>
+    </pattern>
+    <g id="town">
+      <rect x="-10" y="-9" width="20" height="18" rx="3" fill="#D9D8AC" stroke="#496C64" stroke-width="2"/>
+      <path d="M-5-4H5V4H-5Z" fill="#B86F60"/>
+    </g>
+    <g id="port">
+      <circle r="12" fill="#D9D8AC" stroke="#496C64" stroke-width="2"/>
+      <path d="M-5-4H5V4H-5Z" fill="#538EB4"/>
+    </g>
+    <path id="mainland" d="m268 88 55-24 55 10 21 25 66-10 30 14 77-5 34 26 49 1 31 23 13 45 39 22-7 44 30 37-15 29-53 11-14 43-57 7-20 31-58-1-29 29-14 57-36 5-13-43-41-9-23-48-57 8-22 40-37-6-10-52-33-21 15-37-20-29 19-43-13-40 18-24-11-39 27-22-3-37z"/>
+    <path id="east-island" d="m1157 155 43-7 24 19 7 40-14 26 18 39-7 46-22 22-34-7-22-30 8-37-15-36 2-42z"/>
+  </defs>
+  <path fill="url(#ocean)" d="M0 0h1400v600H0z"/>
+  <path fill="url(#waves)" d="M0 0h1400v600H0z"/>
+  <!-- Os recifes e as rotas marinhas compõem a metade oceânica do mapa. -->
+  <g stroke="#326C79" stroke-width="22" stroke-linejoin="round" opacity=".6">
+    <use href="#mainland" fill="#326C79"/>
+    <use href="#east-island" fill="#326C79"/>
+    <path d="m804 376 25-20 49 1 18 21-5 33-43 14-35-16z" fill="#326C79"/>
+    <path d="m985 251 25-12 23 12 6 32-16 24-28-5-15-22z" fill="#326C79"/>
+  </g>
+  <g stroke="#9C9D78" stroke-width="10" stroke-linejoin="round">
+    <use href="#mainland" fill="#567F67"/>
+    <use href="#east-island" fill="#567F67"/>
+  </g>
+  <!-- Terrenos e planaltos: floresta ao sul, vulcão ao norte e rotas centrais. -->
+  <path d="m291 118 45-28 48 26 75-5 26 38 69-19 57 31 9 48-44 11-8 40-62 4-29 37-82-5-24-27-56 8-34-37 10-34-23-24z" fill="#78956B"/>
+  <path d="m273 302 45-29 36 15 9 39-24 29-38-8-27 15-19-31z" fill="url(#forest)"/>
+  <path d="m525 277 44-20 37 15-7 42-45 16-39-15z" fill="url(#forest)"/>
+  <path d="m592 179 34-19 35 16 12 41-32 24-39-18z" fill="url(#forest)"/>
+  <path d="m345 95 25-14 21 26-10 29-29-8z" fill="#799B81"/>
+  <path d="m607 120 31 15 21 41-16 8-27-20-22 3z" fill="#799B81"/>
+  <path d="m414 219 15-62 39-35 39 38 20 57-33 19-46-1z" fill="#728A80" stroke="#5B736B" stroke-width="3"/>
+  <path d="m429 209 15-43 24-25 25 30 18 41-26-16-23 17-17-13z" fill="#96A894"/>
+  <ellipse cx="469" cy="157" rx="22" ry="10" fill="#5D6259"/>
+  <ellipse cx="469" cy="158" rx="13" ry="5" fill="#E8A16D"/>
+  <path d="M470 137c-18-17 8-19-6-35 16 9-2 18 13 28" fill="#E3E8D0" opacity=".6"/>
+  <path d="m436 277 14-15 30 8 6 19-19 16-21-8z" fill="#C6CE99"/>
+  <path d="M574 247q-22 8-19 39t-19 35" stroke="#B6E4D6" stroke-width="10"/>
+  <path d="m552 318 6 31-20 11-24-6" stroke="#72BBC0" stroke-width="6"/>
+  <path d="M368 144h38v57h-26v29" stroke="#70B7BC" stroke-width="10"/>
+  <path d="M291 380v34h29v22" stroke="#6F9D62" stroke-width="12"/>
+  <path d="M291 380v34h29v22" stroke="#C4D29B" stroke-width="5"/>
+  <!-- As rotas são decorativas, sem nomes ou dados de torneio. -->
+  <g stroke="#C4BD90" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M321 440v-71h-36v-92h63v-49h58v-23h30m60 3h65v-50h62"/>
+    <path d="M348 278h85v55h70v64m-70-121v-34h111v37h59v-51h47"/>
+    <path d="M322 370h111m172-144v-68m-57 122v72h77"/>
+  </g>
+  <g stroke="#91BDB9" stroke-width="4" stroke-dasharray="7 9" stroke-linecap="round" opacity=".9">
+    <path d="M503 397v103h344V389h164V278h174v-82"/>
+    <path d="M624 352h223m164 37h174v-96m-338 96v-96h164"/>
+    <path d="M1185 294h89v127h-89v-32"/>
+  </g>
+  <!-- Ilhas: cidade circular, porto e arquipélago oriental. -->
+  <path d="m804 376 25-20 49 1 18 21-5 33-43 14-35-16z" fill="#567F67" stroke="#9C9D78" stroke-width="8"/>
+  <path d="m985 251 25-12 23 12 6 32-16 24-28-5-15-22z" fill="#6E927F" stroke="#9C9D78" stroke-width="6"/>
+  <ellipse cx="1010" cy="273" rx="17" ry="23" fill="#3F8FAC" stroke="#A6C897" stroke-width="6"/>
+  <path d="m1170 183 17-14 20 10 6 26-15 21-23-8z" fill="#6B9781"/>
+  <path d="m1166 262 26-18 23 34-8 37-27-9z" fill="url(#forest)"/>
+  <g fill="#567F67" stroke="#9C9D78" stroke-width="5" stroke-linejoin="round">
+    <path d="m1049 462 14-9 19 7 2 19-21 4-17-9z"/>
+    <path d="m1115 485 19-12 18 8-5 18-24 2z"/>
+    <path d="m1238 435 22-12 23 16-4 18-27 4z"/>
+    <path d="m936 111 16-9 19 12-7 17-21-2z"/>
+    <path d="m707 482 18-11 13 16-9 15-20-3z"/>
+  </g>
+  <g>
+    <use href="#town" x="321" y="440"/><use href="#town" x="321" y="370"/>
+    <use href="#town" x="285" y="278"/><use href="#town" x="348" y="228"/>
+    <use href="#town" x="406" y="205"/><use href="#town" x="433" y="278"/>
+    <use href="#town" x="549" y="158"/><use href="#town" x="605" y="158"/>
+    <use href="#town" x="605" y="228"/><use href="#town" x="625" y="352"/>
+    <use href="#port" x="503" y="397"/><use href="#port" x="847" y="389"/>
+    <use href="#port" x="1011" y="278"/><use href="#town" x="1185" y="196"/>
+    <use href="#town" x="1185" y="294"/>
+  </g>
+  <g stroke="#88B3B3" stroke-opacity=".45" stroke-width="2">
+    <path d="M750 175h72m-35 18h56m239-92h60m-28 17h48M904 472h53m-12 17h48M117 420h66m-41 17h63"/>
+  </g>
+  <g transform="translate(1285 95)" stroke="#D9D8AC" stroke-width="2" opacity=".8">
+    <circle r="25"/><path d="M0-35v70m-35-35h70"/>
+    <path d="m0-21 6 21-6 21-6-21z" fill="#D9D8AC"/><path d="m-21 0 21-6 21 6-21 6z" fill="#23516C"/>
+  </g>
+  <path d="M24 24h1352v552H24z" stroke="#88B3B3" stroke-opacity=".2" stroke-width="2"/>
+</svg>

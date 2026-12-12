@@ -1,6 +1,16 @@
-# Duelist Kingdom
+# Avalon Tournament Store Manager
 
 Plataforma de torneios TCG, lojas, ranking mensal e fidelidade.
+
+O espaço da loja também oferece catálogo, entradas e saídas de estoque,
+estoque mínimo, exportação CSV e créditos de clientes em reais. Os créditos de
+uso do sistema têm saldo e extrato próprios. A gestão comercial fica no botão
+**Estoque e créditos**, disponível ao proprietário e aos funcionários.
+
+Os lançamentos são manuais e não processam pagamentos. Estoque e créditos não
+são alterados automaticamente entre si, nem pelo cadastro de torneios. O jogador
+consulta apenas a carteira vinculada à própria conta. O histórico é preservado;
+correções usam novos lançamentos com o sinal oposto e uma descrição do motivo.
 
 A interface e a lógica própria de torneios usam JavaScript. As rotas em `app/`
 delegam a persistência para serviços em `lib/`. TypeScript permanece no schema,
@@ -151,3 +161,10 @@ The portable build runs Vinext directly without a host `timeout` command. The ma
 
 - [vinext Documentation](https://github.com/cloudflare/vinext)
 - [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+
+
+## Versões deste repositório
+
+- Site: código da publicação 42, com contas Avalon, vínculo Google, privacidade e área do jogador. Consulte [autenticação](docs/authentication.md) e [Google OAuth](GOOGLE-OAUTH.md). As credenciais são configuradas no servidor e não acompanham o código.
+- Windows: código-fonte 2.24.0 em [`windows-app/src/`](windows-app/src/), com [instruções de compilação](windows-app/README.md). O pacote 2.19 e a antiga pasta `desktop/` ficam preservados como versões anteriores.
+- Validação deste envio: 55 testes do site e 17 do Windows aprovados. A vinculação Google real do proprietário ainda aguarda confirmação manual.

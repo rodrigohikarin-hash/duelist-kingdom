@@ -1,0 +1,56 @@
+CATÁLOGO DE PRODUTOS — AVALON 2.13
+
+Produtos e estoque > Catálogo de produtos
+Filtre por região, família ou categoria; busque por nome, marca ou EAN.
+Marque os itens desejados ou clique em Marcar exibidos. A seleção permanece
+ao trocar filtros. Adicionar selecionados importa somente para a loja aberta.
+Use Limpar seleção para remover também marcas ocultas por outros filtros.
+
+A biblioteca contém 249 cadastros em 15 categorias, consultados em 28/11/2026:
+219 bebidas identificadas no portfólio PR da FEMSA, 6 modelos a confirmar
+(Tuchaua, Belágua e quatro sabores Monster nacionais) e 24 produtos Pokémon
+TCG selados listados no catálogo público brasileiro da Copag.
+Inclui produtos listados como indisponíveis na consulta; a condição é exibida.
+Não é uma base de todas as cartas avulsas nem de todo o histórico Pokémon.
+
+PARANÁ E AMAZONAS
+A referência PR usa o portfólio FEMSA de 20/11/2026, não um catálogo de outro
+estado. A oferta de cada embalagem no Amazonas precisa de confirmação com a
+Solar. O filtro AM inclui referências com essa pendência explícita; não declara
+que a embalagem ou sabor esteja disponível para compra em todo o estado.
+Tuchaua e Belágua são modelos sem EAN/volume: complete o cadastro após obter
+as embalagens do fornecedor. Pokémon é catálogo nacional; entrega depende do CEP.
+
+IMPORTAÇÃO E ESTOQUE
+Novos produtos entram INATIVOS, com custo, venda e estoque ZERO.
+Edite preço/custo/categoria, registre a entrada efetiva e ative para uso.
+A importação não movimenta carteiras, créditos, compras ou quantidade física.
+Importar novamente pula itens vinculados, SKUs iguais ou EANs já vinculados.
+Preserva preços, estoque, situação e alterações do cadastro existente.
+Cadastros manuais com outro SKU e sem vínculo precisam de conferência humana;
+não há fusão automática por nome parecido.
+O lote é transacional: se ultrapassar 1.000 produtos, nada é importado.
+As unidades de fardo/caixa do fornecedor são somente referência de compra;
+uma entrada de estoque conta a unidade descrita no nome do produto, sem
+conversão automática de caixas em latas/garrafas. Confira multipacks e bags.
+
+Filtros por categoria e busca estão também na tela de estoque. Selecione um
+produto e use Origem do cadastro para consultar fonte, data e embalagem de compra.
+O backup completo inclui os vínculos e metadados da importação.
+
+FONTES
+https://portfoliococacolafemsa.com.br/parana/portfolios/01m7vw2nkd2jf6qv4h4hqc14ac
+https://www.solarbr.com.br/produtos/
+https://www.monsterenergy.com/pt-br/energy-drinks/
+https://www.monsterenergy.com/pt-br/faqs/
+https://www.copagloja.com.br/pokemon
+
+ATUALIZAÇÃO PELO DESENVOLVEDOR
+data/product-catalog.json é a versão offline distribuída. Fontes e situação
+de consulta acompanham cada item. O programa não consulta preços pela internet.
+scripts/build-product-catalog.mjs refaz a coleta pública; atualize a data e
+revise a contagem, categorias, disponibilidade e mudanças no formato da fonte
+antes de distribuir um catálogo novo. O script falha se a página Copag atingir
+50 resultados, para exigir paginação em vez de cortar o catálogo silenciosamente.
+scripts/export-product-catalog.mjs gera SQLite e JSON independentes para consulta.
+Não foram presumidos preço de atacado, EAN ausente, NCM, CEST, CFOP ou tributação.

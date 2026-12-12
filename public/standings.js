@@ -1,4 +1,5 @@
-/* Ranking conventions are described beside the table, not presented as KTS internals. */
+// Classificação de Yu-Gi-Oh! conforme os critérios adotados pelo aplicativo.
+// Os critérios também aparecem na tabela; este código não é o software KTS.
 (function (root) {
   function calculateStandings(event) {
     const rows = event.players.map((p) => ({
@@ -37,10 +38,13 @@
           p.points += 3;
         } else {
           p.losses++;
+          // DDD soma o quadrado das rodadas perdidas, inclusive derrota dupla.
           p.ddd += m.round * m.round;
         }
       }
     }
+    // MWP: taxa de vitórias; OMW: média dos adversários; OOMW: média dos
+    // adversários dos adversários. BBB e CCC guardam uma casa decimal percentual.
     const mean = (values) =>
       values.length ? values.reduce((a, b) => a + b, 0) / values.length : 0;
     rows.forEach((p) => (p.mwp = p.played ? p.wins / p.played : 0));

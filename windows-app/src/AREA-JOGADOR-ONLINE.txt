@@ -1,0 +1,33 @@
+AVALON 2.24 — ÁREA DO JOGADOR CONECTADA
+
+Abra Área do jogador no menu superior ou Jogadores > Créditos, rankings e calendário online.
+Entre com a mesma conta ChatGPT usada no site Avalon. Essa sessão é independente
+da conta Duelist Kingdom e da antiga configuração de sincronização por chave.
+
+Créditos em reais e pontos de fidelidade são exibidos por loja parceira.
+Rankings mostram os pontos, posição, torneios e resultados da conta por mês e jogo.
+O calendário reúne eventos publicados, com filtros de loja, mês e jogo.
+As consultas usam o próprio site: não há cópia nem soma de créditos entre lojas.
+A área atualiza os dados a cada minuto enquanto a janela estiver visível;
+Atualizar agora refaz as consultas e preserva os filtros escolhidos.
+Fechar a janela ou o aplicativo encerra as atualizações automáticas.
+
+É necessário acesso à internet e permissão de acesso ao site:
+https://duel-arena-tcg-hikari.rodrigohikarin.chatgpt.site/jogador
+Uma loja precisa manter o perfil publicado e vincular os créditos e inscrições
+à conta do jogador. Os dados de demonstração não fazem parte da instalação.
+Sem internet, a janela informa a falha; nenhum saldo é convertido em zero.
+O banco SQLite e os dados locais não são alterados pela área online.
+
+A sessão do site fica no perfil WebView2 do usuário Windows em
+LocalAppData/AvalonTournamentStoreManager/player-site-session.
+Use Sair da conta do site ao terminar em um computador compartilhado.
+Não compartilhe essa pasta. Senhas e preenchimento automático não são salvos
+pelo aplicativo. A conta online exige o login normal do próprio site.
+
+Componente: Microsoft WebView2 SDK 1.0.4370.26, obtido do NuGet oficial.
+Pacote SHA256: 1c0dacac84b70109b3fd42f90c53a0ba942abc3a87590d7a4e0ccd86e4a06cf4
+Runtime Evergreen instalado no Windows é utilizado; não é baixado pelo programa.
+Se ele estiver ausente, instale-o pelo site oficial da Microsoft:
+https://developer.microsoft.com/microsoft-edge/webview2/
+Abrir no navegador oferece acesso ao mesmo painel no navegador padrão.

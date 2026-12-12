@@ -1,3 +1,7 @@
+import {accountStorage as localStorage} from './account-storage.js';
+/*
+ * Espaço do jogador: leitura de torneios e ranking conforme a seleção atual.
+ */
 import { $, escapeOptionalHtml as esc } from './ui/dom.js';
 import { hasCut, champion, matchLabel } from './top-cut.mjs';
 import { GAMES, gameOf } from './swiss-core.mjs';
@@ -267,6 +271,7 @@ function render() {
       );
 }
 async function load() {
+  window.dispatchEvent(new CustomEvent('avalon-player-selection',{detail:{game,rankingId:playerId()}}));
   const version = ++request;
   $('#playerStatus').textContent = 'Atualizando dados da temporada…';
   $('#playerStatus').classList.remove('player-error');

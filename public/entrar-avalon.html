@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Avalon · Minha conta</title>
+    <link rel="icon" href="/avalon-icon.svg" />
+    <link rel="stylesheet" href="/avalon-account.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/conta">
+        <img src="/avalon-icon.svg" alt="" width="32" height="38" />
+        AVALON
+      </a>
+      <span>Conta do jogador e da loja</span>
+    </header>
+    <main class="login-layout">
+      <section class="intro">
+        <p class="eyebrow">SUA COMUNIDADE, SUA CONTA</p>
+        <h1>
+          Seu lugar
+          <br />
+          no Avalon.
+        </h1>
+        <p>
+          Entre com sua conta Avalon para consultar créditos, rankings e vínculos com
+          lojas parceiras.
+        </p>
+        <div class="intro-note">
+          Uma conta identifica você. Cada loja concede suas próprias permissões.
+        </div>
+        <a href="/calendario">Consultar calendário de eventos</a>
+      </section>
+      <section class="auth-card">
+        <div class="switch">
+          <button type="button" id="showLogin" aria-pressed="true">Entrar</button>
+          <button type="button" id="showSignup" aria-pressed="false">Criar conta</button>
+        </div>
+        <form id="loginForm">
+          <h2>Bem-vindo de volta</h2>
+          <label>
+            E-mail
+            <input
+              name="email"
+              type="email"
+              maxlength="320"
+              autocomplete="username"
+              required
+            />
+          </label>
+          <label>
+            Senha
+            <input
+              name="password"
+              type="password"
+              maxlength="128"
+              autocomplete="current-password"
+              required
+            />
+          </label>
+          <label class="check">
+            <input id="rememberMe" type="checkbox" />
+            Manter conectado neste navegador
+          </label>
+          <button class="primary" type="submit">Entrar no Avalon</button>
+        </form>
+        <form id="signupForm" hidden>
+          <h2>Criar minha conta Avalon</h2>
+          <label>
+            Nome
+            <input
+              name="name"
+              minlength="2"
+              maxlength="80"
+              autocomplete="name"
+              required
+            />
+          </label>
+          <label>
+            E-mail
+            <input
+              name="email"
+              type="email"
+              maxlength="320"
+              autocomplete="email"
+              required
+            />
+          </label>
+          <label>
+            Senha · mínimo de 12 caracteres
+            <input
+              name="password"
+              type="password"
+              minlength="12"
+              maxlength="128"
+              autocomplete="new-password"
+              required
+            />
+          </label>
+          <label>
+            Confirmar senha
+            <input
+              name="confirmation"
+              type="password"
+              minlength="12"
+              maxlength="128"
+              autocomplete="new-password"
+              required
+            />
+          </label>
+          <button class="primary" type="submit">Criar conta e entrar</button>
+          <p class="muted">
+            Criar uma conta não concede acesso aos dados de uma loja. A equipe precisa
+            autorizar seu vínculo.
+          </p>
+        </form>
+        <div class="social-access">
+          <p>Ou use sua conta Google</p>
+          <button type="button" id="googleSignIn" disabled>Entrar com Google</button>
+          <p id="googleStatus" class="muted" role="status">
+            Conferindo a disponibilidade…
+          </p>
+          <p class="muted">
+            Já tem conta Avalon? Entre com sua senha e use Vincular Google em Minha conta
+            para manter seus dados.
+          </p>
+        </div>
+        <p id="loginStatus" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+    <footer><a href="/privacidade.html">Aviso de privacidade</a></footer>
+    <script type="module" src="/avalon-login.js"></script>
+  </body>
+</html>

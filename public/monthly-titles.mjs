@@ -1,3 +1,7 @@
+/*
+ * Títulos de cada posição mensal. Pokémon e One Piece limitam os títulos
+ * especiais às posições 2 a 5; a ordem é definida em ranking.mjs.
+ */
 export const MONTHLY_TIERS = {
   yugioh: [
     { id: 'king', label: 'Rei dos Duelistas', max: 1, range: '1º lugar' },

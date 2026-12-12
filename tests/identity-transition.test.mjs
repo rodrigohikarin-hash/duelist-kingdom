@@ -1,0 +1,43 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {identityTransition} from '../lib/identity-transition.mjs';
+import {localD1} from '../scripts/local-d1.mjs';
+
+test('A transição exige segredo temporário e conta correta; preserva dados e não pode ser repetida por outra conta',async()=>{
+ const sqlite=new DatabaseSync(':memory:');
+ for(const name of fs.readdirSync(new URL('../drizzle/',import.meta.url)).filter(n=>n.endsWith('.sql')).sort())sqlite.exec(fs.readFileSync(new URL('../drizzle/'+name,import.meta.url),'utf8').replaceAll('--> statement-breakpoint',''));
+ sqlite.prepare('INSERT INTO stores VALUES (?,?,?,?)').run('store-a','legacy-owner','{"name":"Loja de teste"}',1);
+ sqlite.prepare('INSERT INTO store_members VALUES (?,?,?)').run('store-a','legacy-owner','owner');
+ sqlite.prepare('INSERT INTO shop_wallets VALUES (?,?,?,?,?,?,?,?)').run('store-a','wallet','Teste','legacy-owner','BRL',2500,1,'2026-12-11');
+ const env={AVALON_TRANSITION_SECRET:'test-only-secret',AVALON_TRANSITION_EXPIRES:String(Date.now()+60000),AVALON_LEGACY_OWNER:'legacy-owner',AVALON_OWNER_EMAIL:'owner@avalon.test'};
+ let user={id:'new-owner',email:'owner@avalon.test'};
+ const context={db:localD1(sqlite),auth:{api:{getSession:async()=>({user})}},env};
+ const call=(action,token='test-only-secret',origin='https://example.test')=>identityTransition(context,new Request('https://example.test/api/avalon-transition',{method:'POST',headers:{origin,'content-type':'application/json','x-avalon-transition':token},body:JSON.stringify({action})}));
+ assert.equal((await call('backup','forged')).status,404);
+ assert.equal((await call('backup','test-only-secret','https://evil.test')).status,403);
+ const backup=await(await call('backup')).json();assert.equal(backup.tables.stores[0].owner,'legacy-owner');
+ user={id:'attacker',email:'another@avalon.test'};assert.equal((await call('migrate')).status,403);
+ user={id:'new-owner',email:'owner@avalon.test'};
+ const r=await call('migrate');assert.equal(r.status,200);assert.equal((await r.json()).migrated,true);
+ assert.equal(sqlite.prepare('SELECT owner FROM stores').get().owner,'new-owner');
+ assert.equal(sqlite.prepare('SELECT user FROM store_members').get().user,'new-owner');
+ assert.equal(sqlite.prepare('SELECT balance FROM shop_wallets').get().balance,2500);
+ assert.equal(sqlite.prepare('SELECT user FROM shop_wallets').get().user,'new-owner');
+ assert.equal((await(await call('migrate')).json()).alreadyApplied,true);
+ user={id:'different-id',email:'owner@avalon.test'};assert.equal((await call('migrate')).status,409);
+ env.AVALON_TRANSITION_EXPIRES='0';assert.equal((await call('backup')).status,404);
+ delete env.AVALON_TRANSITION_SECRET;assert.equal((await call('backup')).status,404);
+ sqlite.close();
+});
+test('Cópias locais são separadas por conta e requisições levam a identidade esperada',async()=>{
+ const data=new Map([['kingdom-store','legacy-store']]);
+ const localStorage={getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};
+ const calls=[];
+ const run=id=>{const window={AVALON_ACCOUNT_ID:id,fetch:async(...args)=>calls.push(args),addEventListener(){}};vm.runInNewContext(fs.readFileSync(new URL('../public/avalon-session.js',import.meta.url),'utf8'),{window,localStorage,location:{href:'https://example.test/organizador',origin:'https://example.test'},document:{addEventListener(){}},URL,Headers,Request});return window;};
+ const ana=run('ana'),bruno=run('bruno');ana.avalonStorage.setItem('kingdom-store','a');bruno.avalonStorage.setItem('kingdom-store','b');
+ assert.equal(ana.avalonStorage.getItem('kingdom-store'),'a');assert.equal(bruno.avalonStorage.getItem('kingdom-store'),'b');assert.equal(data.get('kingdom-store'),'legacy-store');
+ await ana.fetch('/api/events',{method:'PUT'});assert.equal(calls[0][1].headers.get('x-avalon-account'),'ana');
+});

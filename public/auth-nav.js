@@ -1,0 +1,2 @@
+const account=document.querySelector('[data-auth-account]'),login=document.querySelector('[data-auth-login]'),register=document.querySelector('[data-auth-register]');
+try{const r=await fetch('/api/avalon-me',{cache:'no-store'}),d=await r.json();if(r.ok&&account){account.hidden=false;account.href='/conta';account.textContent='Minha conta · '+d.user.name;if(login)login.hidden=true;if(register)register.hidden=true;}}catch{}

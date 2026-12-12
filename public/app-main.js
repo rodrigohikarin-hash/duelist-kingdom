@@ -1,4 +1,19 @@
+import {accountStorage as localStorage} from './account-storage.js';
+/*
+ * Controlador do painel do organizador: formulários, torneios e resultados.
+ * As regras compartilhadas ficam nos módulos importados; evite duplicá-las aqui.
+ */
 import { $, $$, escapeHtml as esc } from './ui/dom.js';
+import {
+  initExtraForm,
+  readExtraForm,
+  isExtra,
+  scoreEditor,
+  bindScoreEditors,
+  renderExtraRules,
+} from './extra-games-ui.js';
+import { EXTRA_CUT_RULES, validateExtra, needsGameScore } from './game-rules.mjs';
+import { validateEvent } from './ranking-core.mjs';
 import {
   GAMES,
   gameOf,
@@ -33,6 +48,8 @@ try {
   if (Object.hasOwn(GAMES, stored)) activeGame = stored;
 } catch {}
 window.arenaGame = activeGame;
+const requestedGame = new URLSearchParams(location.search).get('game');
+if (Object.hasOwn(GAMES, requestedGame)) activeGame = requestedGame;
 let timerContext = '',
   filter = 'all',
   current = '',
@@ -44,6 +61,7 @@ function notify(t) {
   $('#toast').style.display = 'block';
   setTimeout(() => ($('#toast').style.display = 'none'), 4500);
 }
+// Mantém a cópia local, redesenha a tela e coloca o envio na fila da nuvem.
 function save() {
   localStorage.setItem(eventStorageKey, JSON.stringify(events));
   render();
@@ -68,6 +86,7 @@ $('#new').onclick = () => {
     .join('');
   $('#eventForm [name=roundMinutes]').value = GAMES[activeGame].minutes;
   initCutForm($('#eventForm'), activeGame);
+  initExtraForm($('#eventForm'), activeGame);
   $('#eventDialog').showModal();
 };
 $('#close').onclick = () => $('#eventDialog').close();
@@ -92,6 +111,8 @@ $('#eventForm').onsubmit = (e) => {
   if (!ev.name || !ev.location) return;
   try {
     readCutForm(e.target, ev);
+    readExtraForm(e.target, ev);
+    validateEvent(ev);
   } catch (error) {
     return notify(error.message);
   }
@@ -199,11 +220,17 @@ function render() {
     (b) =>
       (b.onclick = () => {
         const e = visible.find((x) => x.id === b.dataset.status);
-        if (e.status === 'open' && e.players.length < (isSwiss(e) ? 2 : 4))
+        if (
+          e.status === 'open' &&
+          e.players.length <
+            (e.game === 'magic' ? 8 : isExtra(e.game) ? 4 : isSwiss(e) ? 2 : 4)
+        )
           return notify(
-            isSwiss(e)
-              ? 'Cadastre pelo menos 2 participantes para iniciar.'
-              : 'Cadastre pelo menos 4 duelistas para iniciar.',
+            isExtra(e.game)
+              ? `Cadastre pelo menos ${e.game === 'magic' ? 8 : 4} participantes para iniciar.`
+              : isSwiss(e)
+                ? 'Cadastre pelo menos 2 participantes para iniciar.'
+                : 'Cadastre pelo menos 4 duelistas para iniciar.',
           );
         if (e.status === 'open' && hasCut(e)) {
           try {
@@ -219,12 +246,24 @@ function render() {
           return notify(
             'Conclua todas as rodadas e a final do Top Cut antes de encerrar.',
           );
+        if (isExtra(e.game)) {
+          try {
+            validateExtra({ ...e, status: e.status === 'open' ? 'live' : e.status });
+          } catch (error) {
+            return notify(error.message);
+          }
+          if (e.status === 'live' && e.game === 'gundam')
+            e.completedSwissRounds = Math.max(
+              0,
+              ...e.matches.filter((m) => m.phase !== 'cut').map((m) => m.round),
+            );
+        }
         e.status =
           e.status === 'open'
             ? 'live'
             : e.status === 'live'
               ? 'done'
-              : hasCut(e)
+              : hasCut(e) || isExtra(e.game)
                 ? 'live'
                 : 'open';
         save();
@@ -347,28 +386,39 @@ function render() {
                   ? m.phase === 'cut'
                     ? '<span class="badge">Avança por bye · sem pontos mensais</span>'
                     : '<span class="badge">Vitória · 3 pontos</span>'
-                  : /* HTML */ `
-                      <select
-                        aria-label="Resultado mesa ${m.table}, rodada ${m.round}"
-                        data-match="${i}"
-                        ${e.status === 'done' ||
-                        (hasCut(e) && cutMatches(e).some((next) => next.round > m.round))
-                          ? 'disabled'
-                          : ''}
-                      >
-                        <option value="">Resultado pendente</option>
-                        <option value="a">Vitória de A</option>
-                        <option value="b">Vitória de B</option>
-                        ${m.phase === 'cut'
-                          ? activeGame === 'yugioh' &&
-                            m.round < e.rounds + Math.log2(e.cutPlan.size)
-                            ? '<option value="double">Derrota dupla · ambos eliminados</option>'
-                            : ''
-                          : isSwiss(e)
-                            ? '<option value="draw">Empate</option>'
-                            : '<option value="double">Derrota dupla</option>'}
-                      </select>
-                    `}
+                  : needsGameScore(e)
+                    ? scoreEditor(
+                        e,
+                        m,
+                        i,
+                        e.status === 'done' ||
+                          e.matches.some((next) => next.round > m.round),
+                      )
+                    : /* HTML */ `
+                        <select
+                          aria-label="Resultado mesa ${m.table}, rodada ${m.round}"
+                          data-match="${i}"
+                          ${e.status === 'done' ||
+                          (isExtra(e.game) &&
+                            e.matches.some((next) => next.round > m.round)) ||
+                          (hasCut(e) &&
+                            cutMatches(e).some((next) => next.round > m.round))
+                            ? 'disabled'
+                            : ''}
+                        >
+                          <option value="">Resultado pendente</option>
+                          <option value="a">Vitória de A</option>
+                          <option value="b">Vitória de B</option>
+                          ${m.phase === 'cut'
+                            ? activeGame === 'yugioh' &&
+                              m.round < e.rounds + Math.log2(e.cutPlan.size)
+                              ? '<option value="double">Derrota dupla · ambos eliminados</option>'
+                              : ''
+                            : isSwiss(e)
+                              ? '<option value="draw">Empate</option>'
+                              : '<option value="double">Derrota dupla</option>'}
+                        </select>
+                      `}
             </div>
           `;
         })
@@ -382,12 +432,17 @@ function render() {
   $$('[data-match]').forEach((s) => {
     s.value = e.matches[+s.dataset.match].result || '';
     s.onchange = () => {
+      for (const key of ['tieOrder', 'tieDecisions', 'tieApprovedAt']) delete e[key];
       e.matches[+s.dataset.match].result = s.value;
       save();
     };
   });
   renderStandings(e);
   renderCut(e, { container: $('#topCutPanel'), save, notify });
+  if (e) {
+    bindScoreEditors($('#matches'), e, save, notify);
+    renderExtraRules(e, $('#matches'), { save, notify });
+  }
 }
 
 $('#playerEvent').onchange = $('#tableEvent').onchange = (e) => {
@@ -490,7 +545,7 @@ $('#export').onclick = () => {
   );
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'duelist-kingdom-backup.json';
+  a.download = 'avalon-backup.json';
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
@@ -539,11 +594,27 @@ function renderGameChrome() {
     ? 'Suíço tradicional da liga · Vitória 3, empate 1, derrota 0. Desempates: Buchholz e Sonneborn–Berger. Bye vale 3 pontos.'
     : 'Classificação por AA → BBB → CCC → DDD, do maior para o menor. Resultados pendentes não entram nos cálculos; derrota dupla conta como derrota para ambos.';
   $('#yugiohTiebreaks').hidden = swiss;
-  $('#swissTiebreaks').hidden = !swiss;
+  if (isExtra(activeGame)) {
+    $('#matchNotice').textContent = EXTRA_CUT_RULES[activeGame].note;
+    $('#policySummary').textContent = EXTRA_CUT_RULES[activeGame].label;
+  }
+  $('#swissTiebreaks').hidden = !swiss || isExtra(activeGame);
   $('#yugiohRules').hidden = swiss;
   $('#swissRules').hidden = !swiss;
   $('#swissRulesTitle').textContent = profile.name + ' · Suíço tradicional da liga';
   $('#gameRulesLink').href = profile.link;
+  let extraRules = $('#extraGameRules');
+  if (!extraRules) {
+    extraRules = document.createElement('section');
+    extraRules.id = 'extraGameRules';
+    extraRules.className = 'panel';
+    $('#swissRules').after(extraRules);
+  }
+  extraRules.hidden = !isExtra(activeGame);
+  if (isExtra(activeGame)) {
+    $('#swissRules').hidden = true;
+    extraRules.innerHTML = `<h2>${esc(profile.name)} · Perfil individual</h2><p>${esc(EXTRA_CUT_RULES[activeGame].note)}</p><p>O regulamento anunciado define a modalidade, o número de rodadas e o corte. Os resultados são registrados pela organização; o cronômetro não decide vencedores.</p><p>Vitória e bye: 3 pontos. Empate no suíço: 1. Derrota: 0. A classificação usa os desempates próprios do jogo, e o Top Cut não acrescenta pontos ao ranking mensal da liga.</p>${activeGame === 'riftbound' ? '<p>O organizador anuncia a convenção dos percentuais: vitórias sem piso ou pontos com piso de 33%. Não há tabela base universal de rodadas e corte neste perfil.</p>' : ''}<a href="${profile.link}" target="_blank" rel="noopener">Consultar diretrizes oficiais</a>`;
+  }
   $('#monthlyNotice').textContent = swiss
     ? 'Ranking mensal de ' +
       profile.name +
@@ -552,6 +623,9 @@ function renderGameChrome() {
 }
 function setGame(game) {
   if (!Object.hasOwn(GAMES, game)) return;
+  const nextUrl = new URL(location.href);
+  nextUrl.searchParams.set('game', game);
+  history.replaceState(null, '', nextUrl);
   activeGame = game;
   window.arenaGame = game;
   current = '';
@@ -599,6 +673,7 @@ function syncTimer(e) {
   resetClock(e);
   $('#timer').textContent = 'Iniciar';
 }
+// Seleciona o cálculo adequado ao jogo antes de montar a classificação.
 function renderStandings(e) {
   const scores = e
     ? isSwiss(e)
@@ -616,9 +691,16 @@ function renderStandings(e) {
     return;
   }
   const swiss = isSwiss(e);
-  const columns = swiss
-    ? '<th>V–E–D</th><th>Pontos</th><th>Buchholz</th><th>Sonneborn–Berger</th><th>Byes</th>'
-    : '<th>V–D</th><th>AA · Pontos</th><th>BBB · Oponentes</th><th>CCC · Op. dos op.</th><th>DDD · Σ R²</th><th>Código</th>';
+  const extended = isExtra(e.game);
+  const columns = extended
+    ? '<th>V–E–D</th><th>Pontos</th>' +
+      (e.game === 'gundam'
+        ? '<th>MW%</th><th>OMW%</th>'
+        : '<th>OMW%</th><th>GWP%</th><th>OGW%</th>') +
+      '<th>Byes</th>'
+    : swiss
+      ? '<th>V–E–D</th><th>Pontos</th><th>Buchholz</th><th>Sonneborn–Berger</th><th>Byes</th>'
+      : '<th>V–D</th><th>AA · Pontos</th><th>BBB · Oponentes</th><th>CCC · Op. dos op.</th><th>DDD · Σ R²</th><th>Código</th>';
   $('#standings').innerHTML =
     '<div class="ranking-scroll"><table><thead><tr><th>Pos.</th><th>Duelista</th>' +
     columns +
@@ -633,22 +715,24 @@ function renderStandings(e) {
                 ? '<small class="tie-label">Empate completo</small>'
                 : ''}
             </td>
-            ${swiss
-              ? /* HTML */ `
-                  <td>${p.wins}–${p.draws}–${p.losses}</td>
-                  <td><b>${p.points}</b></td>
-                  <td>${p.buchholz}</td>
-                  <td>${p.sb.toLocaleString('pt-BR')}</td>
-                  <td>${p.byes}</td>
-                `
-              : /* HTML */ `
-                  <td>${p.wins}–${p.losses}</td>
-                  <td><b>${p.points}</b></td>
-                  <td>${pct(p.bbb)}</td>
-                  <td>${pct(p.ccc)}</td>
-                  <td>${p.ddd}</td>
-                  <td><code>${p.code}</code></td>
-                `}
+            ${extended
+              ? `<td>${p.wins}–${p.draws}–${p.losses}</td><td><b>${p.points}</b></td><td>${p.tb1}</td><td>${p.tb2}</td>${e.game === 'gundam' ? '' : `<td>${p.tb3}</td>`}<td>${p.byes}</td>`
+              : swiss
+                ? /* HTML */ `
+                    <td>${p.wins}–${p.draws}–${p.losses}</td>
+                    <td><b>${p.points}</b></td>
+                    <td>${p.buchholz}</td>
+                    <td>${p.sb.toLocaleString('pt-BR')}</td>
+                    <td>${p.byes}</td>
+                  `
+                : /* HTML */ `
+                    <td>${p.wins}–${p.losses}</td>
+                    <td><b>${p.points}</b></td>
+                    <td>${pct(p.bbb)}</td>
+                    <td>${pct(p.ccc)}</td>
+                    <td>${p.ddd}</td>
+                    <td><code>${p.code}</code></td>
+                  `}
           </tr>
         `,
       )

@@ -1,0 +1,2854 @@
+{
+  "name": "tournament",
+  "attrs": {
+    "type": "2",
+    "stage": "5",
+    "version": "1.84",
+    "gametype": "TRADING_CARD_GAME",
+    "mode": "CUSTOM"
+  },
+  "text": "",
+  "children": [
+    {
+      "name": "data",
+      "attrs": {},
+      "text": "",
+      "children": [
+        {
+          "name": "name",
+          "attrs": {},
+          "text": "Torneio de teste fictício",
+          "children": []
+        },
+        {
+          "name": "id",
+          "attrs": {},
+          "text": "",
+          "children": []
+        },
+        {
+          "name": "city",
+          "attrs": {},
+          "text": "Cidade de teste",
+          "children": []
+        },
+        {
+          "name": "state",
+          "attrs": {},
+          "text": "",
+          "children": []
+        },
+        {
+          "name": "country",
+          "attrs": {},
+          "text": "Brazil",
+          "children": []
+        },
+        {
+          "name": "roundtime",
+          "attrs": {},
+          "text": "50",
+          "children": []
+        },
+        {
+          "name": "finalsroundtime",
+          "attrs": {},
+          "text": "75",
+          "children": []
+        },
+        {
+          "name": "organizer",
+          "attrs": {
+            "popid": "9999999",
+            "name": "Organizador de teste"
+          },
+          "text": "",
+          "children": []
+        },
+        {
+          "name": "startdate",
+          "attrs": {},
+          "text": "11/12/2026",
+          "children": []
+        },
+        {
+          "name": "lessswiss",
+          "attrs": {},
+          "text": "false",
+          "children": []
+        },
+        {
+          "name": "autotablenumber",
+          "attrs": {},
+          "text": "false",
+          "children": []
+        },
+        {
+          "name": "overflowtablestart",
+          "attrs": {},
+          "text": "0",
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "timeelapsed",
+      "attrs": {},
+      "text": "310777",
+      "children": []
+    },
+    {
+      "name": "players",
+      "attrs": {},
+      "text": "",
+      "children": [
+        {
+          "name": "player",
+          "attrs": {
+            "userid": "900000"
+          },
+          "text": "",
+          "children": [
+            {
+              "name": "firstname",
+              "attrs": {},
+              "text": "Pessoa 1",
+              "children": []
+            },
+            {
+              "name": "lastname",
+              "attrs": {},
+              "text": "Teste",
+              "children": []
+            },
+            {
+              "name": "birthdate",
+              "attrs": {},
+              "text": "01/01/2000",
+              "children": []
+            },
+            {
+              "name": "starter",
+              "attrs": {},
+              "text": "true",
+              "children": []
+            },
+            {
+              "name": "creationdate",
+              "attrs": {},
+              "text": "10/16/2026 18:49:17",
+              "children": []
+            },
+            {
+              "name": "lastmodifieddate",
+              "attrs": {},
+              "text": "10/16/2026 18:49:17",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "player",
+          "attrs": {
+            "userid": "900001"
+          },
+          "text": "",
+          "children": [
+            {
+              "name": "firstname",
+              "attrs": {},
+              "text": "Pessoa 2",
+              "children": []
+            },
+            {
+              "name": "lastname",
+              "attrs": {},
+              "text": "Teste",
+              "children": []
+            },
+            {
+              "name": "birthdate",
+              "attrs": {},
+              "text": "01/01/2000",
+              "children": []
+            },
+            {
+              "name": "starter",
+              "attrs": {},
+              "text": "true",
+              "children": []
+            },
+            {
+              "name": "creationdate",
+              "attrs": {},
+              "text": "11/12/2026 19:15:37",
+              "children": []
+            },
+            {
+              "name": "lastmodifieddate",
+              "attrs": {},
+              "text": "11/12/2026 19:15:37",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "player",
+          "attrs": {
+            "userid": "900002"
+          },
+          "text": "",
+          "children": [
+            {
+              "name": "firstname",
+              "attrs": {},
+              "text": "Pessoa 3",
+              "children": []
+            },
+            {
+              "name": "lastname",
+              "attrs": {},
+              "text": "Teste",
+              "children": []
+            },
+            {
+              "name": "birthdate",
+              "attrs": {},
+              "text": "01/01/2000",
+              "children": []
+            },
+            {
+              "name": "starter",
+              "attrs": {},
+              "text": "true",
+              "children": []
+            },
+            {
+              "name": "creationdate",
+              "attrs": {},
+              "text": "07/02/2026 19:35:27",
+              "children": []
+            },
+            {
+              "name": "lastmodifieddate",
+              "attrs": {},
+              "text": "07/02/2026 19:35:27",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "player",
+          "attrs": {
+            "userid": "900003"
+          },
+          "text": "",
+          "children": [
+            {
+              "name": "firstname",
+              "attrs": {},
+              "text": "Pessoa 4",
+              "children": []
+            },
+            {
+              "name": "lastname",
+              "attrs": {},
+              "text": "Teste",
+              "children": []
+            },
+            {
+              "name": "birthdate",
+              "attrs": {},
+              "text": "01/01/2000",
+              "children": []
+            },
+            {
+              "name": "starter",
+              "attrs": {},
+              "text": "true",
+              "children": []
+            },
+            {
+              "name": "creationdate",
+              "attrs": {},
+              "text": "08/23/2026 13:32:13",
+              "children": []
+            },
+            {
+              "name": "lastmodifieddate",
+              "attrs": {},
+              "text": "08/23/2026 13:32:13",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "player",
+          "attrs": {
+            "userid": "900004"
+          },
+          "text": "",
+          "children": [
+            {
+              "name": "firstname",
+              "attrs": {},
+              "text": "Pessoa 5",
+              "children": []
+            },
+            {
+              "name": "lastname",
+              "attrs": {},
+              "text": "Teste",
+              "children": []
+            },
+            {
+              "name": "birthdate",
+              "attrs": {},
+              "text": "01/01/2000",
+              "children": []
+            },
+            {
+              "name": "starter",
+              "attrs": {},
+              "text": "true",
+              "children": []
+            },
+            {
+              "name": "creationdate",
+              "attrs": {},
+              "text": "11/12/2026 19:13:01",
+              "children": []
+            },
+            {
+              "name": "lastmodifieddate",
+              "attrs": {},
+              "text": "11/12/2026 19:13:39",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "player",
+          "attrs": {
+            "userid": "900005"
+          },
+          "text": "",
+          "children": [
+            {
+              "name": "firstname",
+              "attrs": {},
+              "text": "Pessoa 6",
+              "children": []
+            },
+            {
+              "name": "lastname",
+              "attrs": {},
+              "text": "Teste",
+              "children": []
+            },
+            {
+              "name": "birthdate",
+              "attrs": {},
+              "text": "01/01/2000",
+              "children": []
+            },
+            {
+              "name": "starter",
+              "attrs": {},
+              "text": "true",
+              "children": []
+            },
+            {
+              "name": "creationdate",
+              "attrs": {},
+              "text": "07/02/2026 19:36:43",
+              "children": []
+            },
+            {
+              "name": "lastmodifieddate",
+              "attrs": {},
+              "text": "07/02/2026 19:36:43",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "player",
+          "attrs": {
+            "userid": "900006"
+          },
+          "text": "",
+          "children": [
+            {
+              "name": "firstname",
+              "attrs": {},
+              "text": "Pessoa 7",
+              "children": []
+            },
+            {
+              "name": "lastname",
+              "attrs": {},
+              "text": "Teste",
+              "children": []
+            },
+            {
+              "name": "birthdate",
+              "attrs": {},
+              "text": "01/01/2000",
+              "children": []
+            },
+            {
+              "name": "starter",
+              "attrs": {},
+              "text": "true",
+              "children": []
+            },
+            {
+              "name": "creationdate",
+              "attrs": {},
+              "text": "08/13/2026 18:56:39",
+              "children": []
+            },
+            {
+              "name": "lastmodifieddate",
+              "attrs": {},
+              "text": "08/13/2026 18:56:39",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "player",
+          "attrs": {
+            "userid": "900007"
+          },
+          "text": "",
+          "children": [
+            {
+              "name": "firstname",
+              "attrs": {},
+              "text": "Pessoa 8",
+              "children": []
+            },
+            {
+              "name": "lastname",
+              "attrs": {},
+              "text": "Teste",
+              "children": []
+            },
+            {
+              "name": "birthdate",
+              "attrs": {},
+              "text": "01/01/2000",
+              "children": []
+            },
+            {
+              "name": "starter",
+              "attrs": {},
+              "text": "true",
+              "children": []
+            },
+            {
+              "name": "creationdate",
+              "attrs": {},
+              "text": "07/02/2026 19:49:39",
+              "children": []
+            },
+            {
+              "name": "lastmodifieddate",
+              "attrs": {},
+              "text": "07/02/2026 19:49:39",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "player",
+          "attrs": {
+            "userid": "900008"
+          },
+          "text": "",
+          "children": [
+            {
+              "name": "firstname",
+              "attrs": {},
+              "text": "Pessoa 9",
+              "children": []
+            },
+            {
+              "name": "lastname",
+              "attrs": {},
+              "text": "Teste",
+              "children": []
+            },
+            {
+              "name": "birthdate",
+              "attrs": {},
+              "text": "01/01/2000",
+              "children": []
+            },
+            {
+              "name": "starter",
+              "attrs": {},
+              "text": "true",
+              "children": []
+            },
+            {
+              "name": "creationdate",
+              "attrs": {},
+              "text": "08/06/2026 19:27:34",
+              "children": []
+            },
+            {
+              "name": "lastmodifieddate",
+              "attrs": {},
+              "text": "08/06/2026 19:27:34",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "player",
+          "attrs": {
+            "userid": "900009"
+          },
+          "text": "",
+          "children": [
+            {
+              "name": "firstname",
+              "attrs": {},
+              "text": "Pessoa 10",
+              "children": []
+            },
+            {
+              "name": "lastname",
+              "attrs": {},
+              "text": "Teste",
+              "children": []
+            },
+            {
+              "name": "birthdate",
+              "attrs": {},
+              "text": "01/01/2000",
+              "children": []
+            },
+            {
+              "name": "starter",
+              "attrs": {},
+              "text": "true",
+              "children": []
+            },
+            {
+              "name": "creationdate",
+              "attrs": {},
+              "text": "08/06/2026 19:33:20",
+              "children": []
+            },
+            {
+              "name": "lastmodifieddate",
+              "attrs": {},
+              "text": "08/06/2026 19:33:20",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "player",
+          "attrs": {
+            "userid": "900010"
+          },
+          "text": "",
+          "children": [
+            {
+              "name": "firstname",
+              "attrs": {},
+              "text": "Pessoa 11",
+              "children": []
+            },
+            {
+              "name": "lastname",
+              "attrs": {},
+              "text": "Teste",
+              "children": []
+            },
+            {
+              "name": "birthdate",
+              "attrs": {},
+              "text": "01/01/2000",
+              "children": []
+            },
+            {
+              "name": "starter",
+              "attrs": {},
+              "text": "true",
+              "children": []
+            },
+            {
+              "name": "creationdate",
+              "attrs": {},
+              "text": "10/16/2026 19:26:01",
+              "children": []
+            },
+            {
+              "name": "lastmodifieddate",
+              "attrs": {},
+              "text": "10/16/2026 19:26:01",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "player",
+          "attrs": {
+            "userid": "900011"
+          },
+          "text": "",
+          "children": [
+            {
+              "name": "firstname",
+              "attrs": {},
+              "text": "Pessoa 12",
+              "children": []
+            },
+            {
+              "name": "lastname",
+              "attrs": {},
+              "text": "Teste",
+              "children": []
+            },
+            {
+              "name": "birthdate",
+              "attrs": {},
+              "text": "01/01/2000",
+              "children": []
+            },
+            {
+              "name": "starter",
+              "attrs": {},
+              "text": "true",
+              "children": []
+            },
+            {
+              "name": "creationdate",
+              "attrs": {},
+              "text": "07/09/2026 19:31:05",
+              "children": []
+            },
+            {
+              "name": "lastmodifieddate",
+              "attrs": {},
+              "text": "07/09/2026 19:31:05",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "player",
+          "attrs": {
+            "userid": "900012"
+          },
+          "text": "",
+          "children": [
+            {
+              "name": "firstname",
+              "attrs": {},
+              "text": "Pessoa 13",
+              "children": []
+            },
+            {
+              "name": "lastname",
+              "attrs": {},
+              "text": "Teste",
+              "children": []
+            },
+            {
+              "name": "birthdate",
+              "attrs": {},
+              "text": "01/01/2000",
+              "children": []
+            },
+            {
+              "name": "starter",
+              "attrs": {},
+              "text": "true",
+              "children": []
+            },
+            {
+              "name": "creationdate",
+              "attrs": {},
+              "text": "08/06/2026 19:30:24",
+              "children": []
+            },
+            {
+              "name": "lastmodifieddate",
+              "attrs": {},
+              "text": "08/20/2026 19:01:25",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "player",
+          "attrs": {
+            "userid": "900013"
+          },
+          "text": "",
+          "children": [
+            {
+              "name": "firstname",
+              "attrs": {},
+              "text": "Pessoa 14",
+              "children": []
+            },
+            {
+              "name": "lastname",
+              "attrs": {},
+              "text": "Teste",
+              "children": []
+            },
+            {
+              "name": "birthdate",
+              "attrs": {},
+              "text": "01/01/2000",
+              "children": []
+            },
+            {
+              "name": "starter",
+              "attrs": {},
+              "text": "true",
+              "children": []
+            },
+            {
+              "name": "creationdate",
+              "attrs": {},
+              "text": "07/02/2026 19:35:43",
+              "children": []
+            },
+            {
+              "name": "lastmodifieddate",
+              "attrs": {},
+              "text": "11/09/2026 18:51:05",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "player",
+          "attrs": {
+            "userid": "900014"
+          },
+          "text": "",
+          "children": [
+            {
+              "name": "firstname",
+              "attrs": {},
+              "text": "Pessoa 15",
+              "children": []
+            },
+            {
+              "name": "lastname",
+              "attrs": {},
+              "text": "Teste",
+              "children": []
+            },
+            {
+              "name": "birthdate",
+              "attrs": {},
+              "text": "01/01/2000",
+              "children": []
+            },
+            {
+              "name": "starter",
+              "attrs": {},
+              "text": "true",
+              "children": []
+            },
+            {
+              "name": "creationdate",
+              "attrs": {},
+              "text": "07/09/2026 19:33:01",
+              "children": []
+            },
+            {
+              "name": "lastmodifieddate",
+              "attrs": {},
+              "text": "07/09/2026 19:33:01",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "player",
+          "attrs": {
+            "userid": "900015"
+          },
+          "text": "",
+          "children": [
+            {
+              "name": "firstname",
+              "attrs": {},
+              "text": "Pessoa 16",
+              "children": []
+            },
+            {
+              "name": "lastname",
+              "attrs": {},
+              "text": "Teste",
+              "children": []
+            },
+            {
+              "name": "birthdate",
+              "attrs": {},
+              "text": "01/01/2000",
+              "children": []
+            },
+            {
+              "name": "starter",
+              "attrs": {},
+              "text": "true",
+              "children": []
+            },
+            {
+              "name": "dropped",
+              "attrs": {},
+              "text": "",
+              "children": [
+                {
+                  "name": "status",
+                  "attrs": {},
+                  "text": "1",
+                  "children": []
+                },
+                {
+                  "name": "round",
+                  "attrs": {},
+                  "text": "3",
+                  "children": []
+                },
+                {
+                  "name": "timestamp",
+                  "attrs": {},
+                  "text": "11/12/2026 21:40:27",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "creationdate",
+              "attrs": {},
+              "text": "08/13/2026 19:15:17",
+              "children": []
+            },
+            {
+              "name": "lastmodifieddate",
+              "attrs": {},
+              "text": "08/31/2026 19:23:32",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "player",
+          "attrs": {
+            "userid": "900016"
+          },
+          "text": "",
+          "children": [
+            {
+              "name": "firstname",
+              "attrs": {},
+              "text": "Pessoa 17",
+              "children": []
+            },
+            {
+              "name": "lastname",
+              "attrs": {},
+              "text": "Teste",
+              "children": []
+            },
+            {
+              "name": "birthdate",
+              "attrs": {},
+              "text": "01/01/2000",
+              "children": []
+            },
+            {
+              "name": "starter",
+              "attrs": {},
+              "text": "true",
+              "children": []
+            },
+            {
+              "name": "creationdate",
+              "attrs": {},
+              "text": "07/09/2026 18:43:47",
+              "children": []
+            },
+            {
+              "name": "lastmodifieddate",
+              "attrs": {},
+              "text": "07/09/2026 18:43:47",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pods",
+      "attrs": {},
+      "text": "",
+      "children": [
+        {
+          "name": "pod",
+          "attrs": {
+            "category": "10",
+            "stage": "0"
+          },
+          "text": "",
+          "children": [
+            {
+              "name": "poddata",
+              "attrs": {},
+              "text": "",
+              "children": [
+                {
+                  "name": "startingtable",
+                  "attrs": {},
+                  "text": "1",
+                  "children": []
+                },
+                {
+                  "name": "playoff3rd4th",
+                  "attrs": {},
+                  "text": "false",
+                  "children": []
+                },
+                {
+                  "name": "subgroupcount",
+                  "attrs": {},
+                  "text": "1",
+                  "children": []
+                },
+                {
+                  "name": "additionalrounds",
+                  "attrs": {},
+                  "text": "0",
+                  "children": []
+                },
+                {
+                  "name": "blockedranges",
+                  "attrs": {},
+                  "text": "",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "subgroups",
+              "attrs": {},
+              "text": "",
+              "children": [
+                {
+                  "name": "subgroup",
+                  "attrs": {
+                    "number": "1"
+                  },
+                  "text": "",
+                  "children": [
+                    {
+                      "name": "players",
+                      "attrs": {},
+                      "text": "",
+                      "children": [
+                        {
+                          "name": "player",
+                          "attrs": {
+                            "userid": "900010"
+                          },
+                          "text": "",
+                          "children": []
+                        },
+                        {
+                          "name": "player",
+                          "attrs": {
+                            "userid": "900003"
+                          },
+                          "text": "",
+                          "children": []
+                        },
+                        {
+                          "name": "player",
+                          "attrs": {
+                            "userid": "900014"
+                          },
+                          "text": "",
+                          "children": []
+                        },
+                        {
+                          "name": "player",
+                          "attrs": {
+                            "userid": "900011"
+                          },
+                          "text": "",
+                          "children": []
+                        },
+                        {
+                          "name": "player",
+                          "attrs": {
+                            "userid": "900005"
+                          },
+                          "text": "",
+                          "children": []
+                        },
+                        {
+                          "name": "player",
+                          "attrs": {
+                            "userid": "900002"
+                          },
+                          "text": "",
+                          "children": []
+                        },
+                        {
+                          "name": "player",
+                          "attrs": {
+                            "userid": "900001"
+                          },
+                          "text": "",
+                          "children": []
+                        },
+                        {
+                          "name": "player",
+                          "attrs": {
+                            "userid": "900000"
+                          },
+                          "text": "",
+                          "children": []
+                        },
+                        {
+                          "name": "player",
+                          "attrs": {
+                            "userid": "900007"
+                          },
+                          "text": "",
+                          "children": []
+                        },
+                        {
+                          "name": "player",
+                          "attrs": {
+                            "userid": "900009"
+                          },
+                          "text": "",
+                          "children": []
+                        },
+                        {
+                          "name": "player",
+                          "attrs": {
+                            "userid": "900008"
+                          },
+                          "text": "",
+                          "children": []
+                        },
+                        {
+                          "name": "player",
+                          "attrs": {
+                            "userid": "900012"
+                          },
+                          "text": "",
+                          "children": []
+                        },
+                        {
+                          "name": "player",
+                          "attrs": {
+                            "userid": "900016"
+                          },
+                          "text": "",
+                          "children": []
+                        },
+                        {
+                          "name": "player",
+                          "attrs": {
+                            "userid": "900006"
+                          },
+                          "text": "",
+                          "children": []
+                        },
+                        {
+                          "name": "player",
+                          "attrs": {
+                            "userid": "900015"
+                          },
+                          "text": "",
+                          "children": []
+                        },
+                        {
+                          "name": "player",
+                          "attrs": {
+                            "userid": "900004"
+                          },
+                          "text": "",
+                          "children": []
+                        },
+                        {
+                          "name": "player",
+                          "attrs": {
+                            "userid": "900013"
+                          },
+                          "text": "",
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "rounds",
+              "attrs": {},
+              "text": "",
+              "children": [
+                {
+                  "name": "round",
+                  "attrs": {
+                    "number": "1",
+                    "type": "2",
+                    "stage": "6"
+                  },
+                  "text": "",
+                  "children": [
+                    {
+                      "name": "timeleft",
+                      "attrs": {},
+                      "text": "0",
+                      "children": []
+                    },
+                    {
+                      "name": "pairtime",
+                      "attrs": {},
+                      "text": "11/12/2026 19:46:01",
+                      "children": []
+                    },
+                    {
+                      "name": "starttime",
+                      "attrs": {},
+                      "text": "11/12/2026 19:48:03",
+                      "children": []
+                    },
+                    {
+                      "name": "matches",
+                      "attrs": {},
+                      "text": "",
+                      "children": [
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "5"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player",
+                              "attrs": {
+                                "userid": "900014"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 19:46:01",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "0",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "1"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900000"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900008"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 20:17:34",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "1",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "2"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900011"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900006"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 20:39:21",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "2",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "1"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900009"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900016"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 20:29:32",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "3",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "1"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900002"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900015"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 20:41:21",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "4",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "1"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900003"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900004"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 20:23:21",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "5",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "1"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900001"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900012"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 20:13:22",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "6",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "1"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900007"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900005"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 20:41:22",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "7",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "1"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900010"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900013"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 20:28:29",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "8",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "round",
+                  "attrs": {
+                    "number": "2",
+                    "type": "2",
+                    "stage": "6"
+                  },
+                  "text": "",
+                  "children": [
+                    {
+                      "name": "timeleft",
+                      "attrs": {},
+                      "text": "0",
+                      "children": []
+                    },
+                    {
+                      "name": "pairtime",
+                      "attrs": {},
+                      "text": "11/12/2026 20:41:34",
+                      "children": []
+                    },
+                    {
+                      "name": "starttime",
+                      "attrs": {},
+                      "text": "11/12/2026 21:07:16",
+                      "children": []
+                    },
+                    {
+                      "name": "matches",
+                      "attrs": {},
+                      "text": "",
+                      "children": [
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "5"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player",
+                              "attrs": {
+                                "userid": "900004"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 20:41:34",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "0",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "2"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900001"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900002"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 21:37:53",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "1",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "2"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900006"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900003"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 21:07:20",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "2",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "1"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900009"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900007"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 21:38:01",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "3",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "2"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900000"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900014"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 21:15:14",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "4",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "2"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900015"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900011"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 21:19:31",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "5",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "2"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900005"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900016"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 21:17:38",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "6",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "1"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900010"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900012"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 21:37:58",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "7",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "2"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900008"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900013"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 21:08:03",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "8",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "round",
+                  "attrs": {
+                    "number": "3",
+                    "type": "2",
+                    "stage": "6"
+                  },
+                  "text": "",
+                  "children": [
+                    {
+                      "name": "timeleft",
+                      "attrs": {},
+                      "text": "0",
+                      "children": []
+                    },
+                    {
+                      "name": "pairtime",
+                      "attrs": {},
+                      "text": "11/12/2026 21:38:14",
+                      "children": []
+                    },
+                    {
+                      "name": "starttime",
+                      "attrs": {},
+                      "text": "11/12/2026 22:12:52",
+                      "children": []
+                    },
+                    {
+                      "name": "matches",
+                      "attrs": {},
+                      "text": "",
+                      "children": [
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "2"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900003"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900014"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 22:16:13",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "1",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "2"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900002"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900009"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 22:37:12",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "2",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "2"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900001"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900006"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 22:12:54",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "3",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "1"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900004"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900016"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 22:37:20",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "4",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "2"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900011"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900000"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 22:20:26",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "5",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "1"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900012"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900008"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 22:16:10",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "6",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "1"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900010"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900007"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 22:19:58",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "7",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "1"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900013"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900005"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/12/2026 22:23:25",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "8",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "round",
+                  "attrs": {
+                    "number": "4",
+                    "type": "2",
+                    "stage": "8"
+                  },
+                  "text": "",
+                  "children": [
+                    {
+                      "name": "timeleft",
+                      "attrs": {},
+                      "text": "0",
+                      "children": []
+                    },
+                    {
+                      "name": "pairtime",
+                      "attrs": {},
+                      "text": "11/16/2026 10:05:10",
+                      "children": []
+                    },
+                    {
+                      "name": "starttime",
+                      "attrs": {},
+                      "text": "11/16/2026 10:05:21",
+                      "children": []
+                    },
+                    {
+                      "name": "matches",
+                      "attrs": {},
+                      "text": "",
+                      "children": [
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "3"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900009"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900014"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/16/2026 10:05:24",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "1",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "3"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900000"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900002"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/16/2026 10:05:26",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "2",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "3"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900006"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900012"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/16/2026 10:05:28",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "3",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "3"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900016"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900001"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/16/2026 10:05:29",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "4",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "3"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900007"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900011"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/16/2026 10:05:31",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "5",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "3"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900008"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900005"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/16/2026 10:05:33",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "6",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "3"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900010"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900004"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/16/2026 10:05:35",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "7",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "match",
+                          "attrs": {
+                            "outcome": "3"
+                          },
+                          "text": "",
+                          "children": [
+                            {
+                              "name": "player1",
+                              "attrs": {
+                                "userid": "900003"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "player2",
+                              "attrs": {
+                                "userid": "900013"
+                              },
+                              "text": "",
+                              "children": []
+                            },
+                            {
+                              "name": "timestamp",
+                              "attrs": {},
+                              "text": "11/16/2026 10:05:37",
+                              "children": []
+                            },
+                            {
+                              "name": "tablenumber",
+                              "attrs": {},
+                              "text": "8",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "standings",
+      "attrs": {},
+      "text": "",
+      "children": [
+        {
+          "name": "pod",
+          "attrs": {
+            "category": "2",
+            "type": "finished"
+          },
+          "text": "",
+          "children": [
+            {
+              "name": "player",
+              "attrs": {
+                "id": "900014",
+                "place": "1"
+              },
+              "text": "",
+              "children": []
+            },
+            {
+              "name": "player",
+              "attrs": {
+                "id": "900009",
+                "place": "2"
+              },
+              "text": "",
+              "children": []
+            },
+            {
+              "name": "player",
+              "attrs": {
+                "id": "900003",
+                "place": "3"
+              },
+              "text": "",
+              "children": []
+            },
+            {
+              "name": "player",
+              "attrs": {
+                "id": "900004",
+                "place": "4"
+              },
+              "text": "",
+              "children": []
+            },
+            {
+              "name": "player",
+              "attrs": {
+                "id": "900002",
+                "place": "5"
+              },
+              "text": "",
+              "children": []
+            },
+            {
+              "name": "player",
+              "attrs": {
+                "id": "900000",
+                "place": "6"
+              },
+              "text": "",
+              "children": []
+            },
+            {
+              "name": "player",
+              "attrs": {
+                "id": "900006",
+                "place": "7"
+              },
+              "text": "",
+              "children": []
+            },
+            {
+              "name": "player",
+              "attrs": {
+                "id": "900007",
+                "place": "8"
+              },
+              "text": "",
+              "children": []
+            },
+            {
+              "name": "player",
+              "attrs": {
+                "id": "900012",
+                "place": "9"
+              },
+              "text": "",
+              "children": []
+            },
+            {
+              "name": "player",
+              "attrs": {
+                "id": "900016",
+                "place": "10"
+              },
+              "text": "",
+              "children": []
+            },
+            {
+              "name": "player",
+              "attrs": {
+                "id": "900001",
+                "place": "11"
+              },
+              "text": "",
+              "children": []
+            },
+            {
+              "name": "player",
+              "attrs": {
+                "id": "900011",
+                "place": "12"
+              },
+              "text": "",
+              "children": []
+            },
+            {
+              "name": "player",
+              "attrs": {
+                "id": "900008",
+                "place": "13"
+              },
+              "text": "",
+              "children": []
+            },
+            {
+              "name": "player",
+              "attrs": {
+                "id": "900005",
+                "place": "14"
+              },
+              "text": "",
+              "children": []
+            },
+            {
+              "name": "player",
+              "attrs": {
+                "id": "900015",
+                "place": "15"
+              },
+              "text": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "pod",
+          "attrs": {
+            "category": "2",
+            "type": "dnf"
+          },
+          "text": "",
+          "children": []
+        },
+        {
+          "name": "pod",
+          "attrs": {
+            "category": "1",
+            "type": "finished"
+          },
+          "text": "",
+          "children": [
+            {
+              "name": "player",
+              "attrs": {
+                "id": "900010",
+                "place": "1"
+              },
+              "text": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "pod",
+          "attrs": {
+            "category": "1",
+            "type": "dnf"
+          },
+          "text": "",
+          "children": []
+        },
+        {
+          "name": "pod",
+          "attrs": {
+            "category": "0",
+            "type": "finished"
+          },
+          "text": "",
+          "children": [
+            {
+              "name": "player",
+              "attrs": {
+                "id": "900013",
+                "place": "1"
+              },
+              "text": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "pod",
+          "attrs": {
+            "category": "0",
+            "type": "dnf"
+          },
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "finalsoptions",
+      "attrs": {},
+      "text": "",
+      "children": [
+        {
+          "name": "categorycut",
+          "attrs": {
+            "key": "2"
+          },
+          "text": "",
+          "children": [
+            {
+              "name": "options",
+              "attrs": {},
+              "text": "",
+              "children": [
+                {
+                  "name": "value",
+                  "attrs": {},
+                  "text": "0",
+                  "children": []
+                },
+                {
+                  "name": "value",
+                  "attrs": {},
+                  "text": "4",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "cut",
+              "attrs": {},
+              "text": "0",
+              "children": []
+            },
+            {
+              "name": "playercount",
+              "attrs": {},
+              "text": "15",
+              "children": []
+            },
+            {
+              "name": "paired3rd4th",
+              "attrs": {},
+              "text": "false",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "categorycut",
+          "attrs": {
+            "key": "1"
+          },
+          "text": "",
+          "children": [
+            {
+              "name": "options",
+              "attrs": {},
+              "text": "",
+              "children": [
+                {
+                  "name": "value",
+                  "attrs": {},
+                  "text": "0",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "cut",
+              "attrs": {},
+              "text": "0",
+              "children": []
+            },
+            {
+              "name": "playercount",
+              "attrs": {},
+              "text": "1",
+              "children": []
+            },
+            {
+              "name": "paired3rd4th",
+              "attrs": {},
+              "text": "false",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "categorycut",
+          "attrs": {
+            "key": "0"
+          },
+          "text": "",
+          "children": [
+            {
+              "name": "options",
+              "attrs": {},
+              "text": "",
+              "children": [
+                {
+                  "name": "value",
+                  "attrs": {},
+                  "text": "0",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "cut",
+              "attrs": {},
+              "text": "0",
+              "children": []
+            },
+            {
+              "name": "playercount",
+              "attrs": {},
+              "text": "1",
+              "children": []
+            },
+            {
+              "name": "paired3rd4th",
+              "attrs": {},
+              "text": "false",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

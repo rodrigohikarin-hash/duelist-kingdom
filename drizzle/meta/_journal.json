@@ -15,6 +15,27 @@
       "when": 1793858375013,
       "tag": "0001_rare_gunslinger",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795628885547,
+      "tag": "0002_public_the_leader",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797024888736,
+      "tag": "0003_icy_steel_serpent",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1797033578491,
+      "tag": "0004_perpetual_kang",
+      "breakpoints": true
     }
   ]
 }

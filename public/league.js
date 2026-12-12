@@ -1,7 +1,34 @@
+import {accountStorage as localStorage} from './account-storage.js';
+/*
+ * Interface da loja: apresenta os dados e envia ações à API /api/league.
+ * Ocultar um botão ajuda a interface; a autorização real deve continuar na API.
+ */
 import { $, escapeOptionalHtml as esc } from './ui/dom.js';
 import { hasCut, champion, matchLabel } from './top-cut.mjs';
 import { GAMES, gameOf } from './swiss-core.mjs';
+import { needsGameScore } from './game-rules.mjs';
+const scoreFields = (game) =>
+  needsGameScore({ game })
+    ? '<label>Jogos vencidos por A<input name="gamesA" type="number" min="0" max="2" required value="0"></label><label>Jogos vencidos por B<input name="gamesB" type="number" min="0" max="2" required value="0"></label><label>Jogos empatados<input name="gameDraws" type="number" min="0" max="99" required value="0"></label>'
+    : '';
+const scoreValues = (form) =>
+  form.elements.gamesA
+    ? {
+        gamesA: Number(form.elements.gamesA.value),
+        gamesB: Number(form.elements.gamesB.value),
+        gameDraws: Number(form.elements.gameDraws.value),
+      }
+    : {};
+const voteText = (value) => {
+  try {
+    const v = JSON.parse(value);
+    return `${v.result === 'a' ? 'Vitória A' : v.result === 'b' ? 'Vitória B' : 'Empate'} · ${v.gamesA}–${v.gamesB} · ${v.gameDraws} jogo(s) empatado(s)`;
+  } catch {
+    return value || '—';
+  }
+};
 import QRCode from './qrcode-lib.mjs';
+import { mountShop } from './shop.js';
 const cash = (n) =>
     (n / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }),
   params = new URLSearchParams(location.search),
@@ -154,6 +181,7 @@ async function load() {
   }
 }
 function render() {
+  mountShop({ store, role: data.role, mode, onSystemChange: load });
   const s = data.store,
     admin = mode !== 'player' && ['owner', 'staff', 'judge'].includes(data.role),
     manage = mode !== 'player' && ['owner', 'staff'].includes(data.role),
@@ -163,11 +191,13 @@ function render() {
   $('#storeName').textContent = s.name;
   $('#storeAddress').textContent = s.address;
   $('#storeDescription').textContent = s.description;
-  $('#roleLabel').textContent = roleNames[data.role] + ' · COMUNIDADE DUELIST KINGDOM';
+  $('#roleLabel').textContent =
+    roleNames[data.role] + ' · COMUNIDADE AVALON TOURNAMENT STORE MANAGER';
   $('#storeName').style.color = 'var(--ink)';
   document.querySelector('.store-heading').style.borderColor = s.brandColor;
   $('#storeAdmin').hidden = !owner;
   $('#openOrganizer').hidden = !admin;
+  $('#openShop').hidden = !manage;
   $('#joinStore').hidden = data.role !== 'visitor';
   $('#storeShare').href =
     location.origin +
@@ -229,8 +259,9 @@ function render() {
           Orçamento mensal do software para a loja: ${cash(s.subscription.monthlyCents)}
           (não incluído no saldo dos eventos). Organização registrada: ${minutes} min ·
           ${events.filter((e) => e.status === 'done').length} eventos concluídos ·
-          ${s.subscription.eventCredits} créditos contratados (controle manual).
-          Indicadores do jogo e mês selecionados; compare com sua rotina anterior.
+          ${s.subscription.eventCredits} créditos do sistema disponíveis (controle
+          manual). Indicadores do jogo e mês selecionados; compare com sua rotina
+          anterior.
         </p>
       `
     : '';
@@ -431,6 +462,7 @@ function render() {
                                       : ''}
                                   </select>
                                 </label>
+                                ${scoreFields(game)}
                                 <button class="secondary">
                                   Enviar / confirmar resultado
                                 </button>
@@ -697,6 +729,9 @@ function render() {
             ${r.table}
           </b>
           <p>${esc(r.aName)} × ${esc(r.bName)} · ${esc(reportStates[r.status])}</p>
+          <p>
+            Envio A: ${esc(voteText(r.votes?.a))} · Envio B: ${esc(voteText(r.votes?.b))}
+          </p>
           ${admin && r.status !== 'applied'
             ? /* HTML */ `
                 <form
@@ -715,6 +750,7 @@ function render() {
                         : '<option value="draw">Empate</option>'}
                     </select>
                   </label>
+                  ${scoreFields(game)}
                   <button class="secondary">Aplicar decisão</button>
                 </form>
               `
@@ -785,6 +821,7 @@ function bind() {
   );
   forms('[data-result]', (f) =>
     mutate('report-result', {
+      ...scoreValues(f),
       event: f.dataset.result,
       round: +f.dataset.round,
       table: +f.dataset.table,
@@ -793,6 +830,7 @@ function bind() {
   );
   forms('[data-resolve]', (f) =>
     mutate('resolve-report', {
+      ...scoreValues(f),
       event: f.dataset.resolve,
       round: +f.dataset.round,
       table: +f.dataset.table,
@@ -904,6 +942,8 @@ $('#openOrganizer').onclick = () => {
   localStorage.setItem('duel-arena-game', document.getElementById('leagueGame').value);
   location.href = '/organizador';
 };
+$('#openShop').onclick = () =>
+  $('#shopWorkspace').scrollIntoView({ block: 'start', behavior: 'smooth' });
 $('#legacyWorkspace').onclick = () => localStorage.removeItem('kingdom-store');
 $('#joinStore').onclick = () =>
   run(async () => {

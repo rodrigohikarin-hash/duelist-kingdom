@@ -1,3 +1,6 @@
+/*
+ * Preferência visual clara ou escura. Este módulo não altera regras de torneio.
+ */
 /* Apply before styles paint; appearance preferences never touch tournament data. */
 (function () {
   const key = 'duel-arena-theme';
@@ -13,7 +16,7 @@
       button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme));
     });
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === 'dark' ? '#161321' : '#f6f1e5';
+    if (meta) meta.content = theme === 'dark' ? '#161321' : '#e9f0f2';
   }
   apply(manual ? saved : media.matches ? 'dark' : 'light');
   document.addEventListener('DOMContentLoaded', () => {

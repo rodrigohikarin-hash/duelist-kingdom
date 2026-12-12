@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'Duelist Kingdom — Torneios e ranking mensal',
+  title: 'Avalon Tournament Store Manager — Torneios e ranking mensal',
   description: 'Organize torneios de Yu-Gi-Oh! TCG e acompanhe o ranking mensal.',
 };
 export default function RootLayout({ children }) {

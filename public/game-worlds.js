@@ -1,3 +1,7 @@
+/*
+ * Identidade visual de cada jogo. Mantenha alterações de aparência aqui
+ * separadas dos cálculos de ranking e dos resultados das partidas.
+ */
 /* Visual-only game identities; tournament data and appearance preferences remain separate. */
 (function () {
   const worlds = {
@@ -6,6 +10,9 @@
     digimon: true,
     lorcana: true,
     onepiece: true,
+    magic: true,
+    riftbound: true,
+    gundam: true,
   };
   const root = document.documentElement;
   function selected() {
@@ -46,7 +53,7 @@
     const credit = document.querySelector('.ubw-credit');
     if (credit)
       credit.textContent =
-        'Duelist Kingdom · Ilustrações originais. Projeto independente.';
+        'Avalon Tournament Store Manager · Ilustrações originais. Projeto independente.';
   };
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.entry-games a').forEach((card) => {

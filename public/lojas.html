@@ -3,25 +3,28 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Duelist Kingdom · Lojas e comunidade</title>
+    <title>Avalon Tournament Store Manager · Lojas e comunidade</title>
     <script src="/theme.js"></script>
-    <link rel="icon" href="/kingdom-icon.svg" />
+    <link rel="icon" href="/avalon-icon.svg" />
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/ubw.css" />
     <link rel="stylesheet" href="/kingdom.css" />
     <link rel="stylesheet" href="/polish.css" />
     <link rel="stylesheet" href="/player.css" />
     <link rel="stylesheet" href="/league.css" />
+    <link rel="stylesheet" href="/shop.css" />
     <link rel="stylesheet" href="/game-worlds.css" />
     <script src="/game-worlds.js"></script>
+    <link rel="stylesheet" href="/avalon.css" />
+    <link rel="stylesheet" href="/extra-games.css" />
   </head>
   <body class="league-space">
     <header>
       <a class="brand" href="/">
-        <img src="/kingdom-icon.svg" width="34" height="40" alt="" />
+        <img src="/avalon-icon.svg" width="34" height="40" alt="" />
         <span class="brand-words">
-          DUELIST
-          <span>KINGDOM</span>
+          AVALON
+          <span>Tournament Store Manager</span>
         </span>
       </a>
       <div>
@@ -77,6 +80,7 @@
           </div>
           <div class="workspace-actions">
             <button id="openOrganizer" class="primary">Gerenciar torneios ↗</button>
+            <button id="openShop" class="secondary" hidden>Estoque e créditos</button>
             <button id="joinStore" class="primary">Participar desta loja</button>
             <button id="reloadStore" class="secondary">Atualizar</button>
           </div>
@@ -155,9 +159,10 @@
                   <input name="monthly" type="number" min="0" step="0.01" required />
                 </label>
                 <label>
-                  Créditos contratados (registro manual)
+                  Saldo de créditos do sistema
                   <input
                     name="eventCredits"
+                    readonly
                     type="number"
                     min="0"
                     max="100000"
@@ -166,9 +171,10 @@
                 </label>
               </div>
               <p>
-                O orçamento e os créditos são registros internos. O site não cobra
-                mensalidades nem processa pagamentos. Os pontos de fidelidade não alteram
-                o ranking competitivo.
+                Gerencie os créditos na seção Produtos, estoque e créditos. O orçamento e
+                os créditos são registros internos. O site não cobra mensalidades nem
+                processa pagamentos. Os pontos de fidelidade não alteram o ranking
+                competitivo.
               </p>
               <button class="primary">Salvar configurações</button>
             </form>
@@ -192,6 +198,8 @@
             <div id="teamList"></div>
           </details>
         </div>
+        <div id="shopWorkspace" hidden></div>
+        <div id="shopPlayerWallet" hidden></div>
         <section id="operations">
           <div class="section-head">
             <h2>Calendário e inscrições</h2>
@@ -226,7 +234,7 @@
         </section>
       </section>
       <footer>
-        <span>◈ DUELIST KINGDOM</span>
+        <span>◈ AVALON TOURNAMENT STORE MANAGER</span>
         <span>Gestão de lojas e comunidade · projeto independente</span>
       </footer>
     </main>

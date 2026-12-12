@@ -3,25 +3,34 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Duelist Kingdom · Entre no reino</title>
+    <title>Avalon Tournament Store Manager · Bem-vindo a Avalon</title>
     <script src="/theme.js"></script>
-    <link rel="icon" href="/kingdom-icon.svg" />
+    <link rel="icon" href="/avalon-icon.svg" />
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/ubw.css" />
     <link rel="stylesheet" href="/kingdom.css" />
     <link rel="stylesheet" href="/entry.css" />
     <link rel="stylesheet" href="/game-worlds.css" />
     <script src="/game-worlds.js"></script>
+    <link rel="stylesheet" href="/avalon.css" />
+    <link rel="stylesheet" href="/auth.css" />
+    <link rel="stylesheet" href="/extra-games.css" />
   </head>
   <body class="entry-body">
     <header class="entry-header">
       <a class="brand" href="/">
-        <img src="/kingdom-icon.svg" alt="" width="38" height="44" />
+        <img src="/avalon-icon.svg" alt="" width="38" height="44" />
         <span class="brand-words">
-          DUELIST
-          <span>KINGDOM</span>
+          AVALON
+          <span>Tournament Store Manager</span>
         </span>
       </a>
+      <nav class="auth-header-actions" aria-label="Conta">
+        <a href="/calendario.html">Calendário de eventos</a>
+        <a href="/entrar" data-auth-login>Entrar</a>
+        <a href="/entrar?cadastro=1" data-auth-register>Criar conta</a>
+        <a href="/conta" data-auth-account hidden>Minha conta</a>
+      </nav>
       <div class="theme-switch" aria-label="Aparência do site">
         <button data-theme-choice="light">☼ Claro</button>
         <button data-theme-choice="dark">☾ Escuro</button>
@@ -29,10 +38,10 @@
     </header>
     <main class="entry-main">
       <div class="entry-star" aria-hidden="true">✦</div>
-      <p class="eyebrow">BEM-VINDO AO REINO DOS DUELISTAS</p>
+      <p class="eyebrow">BEM-VINDO A AVALON</p>
       <section id="roleStep">
         <h1>
-          Todo reino tem seus protagonistas
+          Toda comunidade tem seus protagonistas
           <span>.</span>
         </h1>
         <p class="entry-lead">Como você quer entrar hoje?</p>
@@ -68,7 +77,7 @@
           <a href="/lojas.html?mode=player&amp;game=yugioh">
             <img
               class="chibi-emblem"
-              src="/chibi/yugioh.webp"
+              src="/chibi/yugioh-v2.webp"
               width="140"
               height="140"
               alt=""
@@ -140,14 +149,61 @@
             </div>
             <b>↗</b>
           </a>
+          <a href="/lojas.html?mode=player&amp;game=magic">
+            <img
+              class="chibi-emblem"
+              src="/games/magic.png"
+              width="140"
+              height="140"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <strong>Magic: The Gathering</strong>
+              <small>Seu próximo duelo começa na mesa</small>
+            </div>
+          </a>
+          <a href="/lojas.html?mode=player&amp;game=riftbound">
+            <img
+              class="chibi-emblem"
+              src="/games/riftbound.png"
+              width="140"
+              height="140"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <strong>Riftbound</strong>
+              <small>Sua lenda em cada confronto</small>
+            </div>
+          </a>
+          <a href="/lojas.html?mode=player&amp;game=gundam">
+            <img
+              class="chibi-emblem"
+              src="/games/gundam.png"
+              width="140"
+              height="140"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <strong>Gundam Card Game</strong>
+              <small>Estratégia para a próxima batalha</small>
+            </div>
+          </a>
         </div>
       </section>
-      <p class="entry-note">Cinco jogos. Uma comunidade. Uma nova temporada.</p>
+      <p class="entry-note">Oito jogos. Uma comunidade. Uma nova temporada.</p>
     </main>
     <footer class="entry-footer">
-      <span>DUELIST KINGDOM</span>
+      <span>AVALON TOURNAMENT STORE MANAGER</span>
+      <a href="/conta">Minha conta Avalon</a>
       <span>Projeto independente · Sua escolha define a área de navegação.</span>
     </footer>
     <script src="/entry.js"></script>
+    <script type="module" src="/auth-nav.js"></script>
   </body>
 </html>

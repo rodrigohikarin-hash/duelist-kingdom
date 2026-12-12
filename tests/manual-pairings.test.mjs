@@ -11,6 +11,10 @@ for (const game of Object.keys(GAMES)) {
     time: '14:00',
     location: 'QA',
     capacity: 8,
+    roundMinutes: GAMES[game].minutes,
+    rulesReference: 'Regulamento do evento de teste',
+    percentageModel: 'wins',
+    stopAtUndefeated: false,
     rounds: 3,
     status: 'live',
     players: Array.from({ length: 5 }, (_, i) => ({ id: 'p' + i, name: 'Jogador ' + i })),
@@ -18,6 +22,15 @@ for (const game of Object.keys(GAMES)) {
   };
   // The legacy Yu-Gi-Oh! profile has no bye; use an even roster there.
   if (game === 'yugioh') e.players.pop();
+  if (game === 'magic') {
+    e.capacity = 16;
+    e.players.push(
+      ...Array.from({ length: 4 }, (_, i) => ({
+        id: 'p' + (i + 5),
+        name: 'Jogador ' + (i + 5),
+      })),
+    );
+  }
   const add = (a, b, round = 1) => {
     e.matches.push(manualSwissMatch(e, { a, b, round }));
     validateEvent(e);
@@ -30,9 +43,15 @@ for (const game of Object.keys(GAMES)) {
   assert.throws(() => manualSwissMatch(e, { a: 'p2', b: 'p2', round: 1 }));
   assert.throws(() => manualSwissMatch(e, { a: 'p2', b: 'p3', round: 2 }));
   add('p2', 'p3');
+  if (game === 'magic') {
+    add('p5', 'p6');
+    add('p7', 'p8');
+  }
   if (game !== 'yugioh') add('p4', null);
   e.matches.forEach((m) => {
     if (!m.result) m.result = 'a';
+    if (['magic', 'riftbound'].includes(game) && m.result !== 'bye')
+      Object.assign(m, { gamesA: 2, gamesB: 0, gameDraws: 0 });
   });
   assert.throws(() => manualSwissMatch(e, { a: 'p0', b: 'p1', round: 2 }));
   assert.throws(() => manualSwissMatch(e, { a: 'p0', b: 'p1', round: 4 }));
@@ -59,5 +78,5 @@ for (const game of Object.keys(GAMES)) {
   );
 }
 console.log(
-  'PASS: manual matches in all five games; byes; duplicate players, rematches, repeated byes, incomplete rounds, invalid rounds and Top Cut protected; automatic pairing after a manual round.',
+  'PASS: manual matches in all eight games; byes; duplicate players, rematches, repeated byes, incomplete rounds, invalid rounds and Top Cut protected; automatic pairing after a manual round.',
 );

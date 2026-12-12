@@ -12,7 +12,7 @@ import {
   validateCut,
   seedOrder,
 } from '../lib/top-cut.mjs';
-import { nextSwissRound, swissStandings } from '../lib/swiss-core.mjs';
+import { nextSwissRound, swissStandings, GAMES } from '../lib/swiss-core.mjs';
 import { validateEvent, monthlyRanking } from '../lib/ranking.mjs';
 let count = 0;
 const ok = (x) => {
@@ -50,23 +50,20 @@ for (const game of Object.keys(CUT_RULES)) {
     capacity: 64,
     rounds: config.rounds,
     roundMinutes: rule.swiss,
-    format:
-      game === 'yugioh'
-        ? 'Advanced'
-        : game === 'pokemon'
-          ? 'Standard'
-          : game === 'lorcana'
-            ? 'Core Constructed'
-            : 'Construído',
+    format: GAMES[game].formats[0],
+    rulesReference: 'Regulamento de teste individual anunciado',
+    percentageModel: 'wins',
+    stopAtUndefeated: false,
     status: 'live',
     cutPlan: {
-      profile: game === 'pokemon' ? 'event' : 'base',
+      profile: ['pokemon', 'riftbound'].includes(game) ? 'event' : 'base',
       expectedPlayers: n,
       size: config.size,
       minutes: rule.cut,
       finalMinutes: rule.final,
-      reference:
-        game === 'pokemon' ? 'Regulamento específico QA: corte fixo por divisão' : '',
+      reference: ['pokemon', 'riftbound'].includes(game)
+        ? 'Regulamento específico QA: corte fixo por divisão'
+        : '',
     },
     players: Array.from({ length: n }, (_, i) => ({
       id: 'p' + i,
@@ -87,6 +84,12 @@ for (const game of Object.keys(CUT_RULES)) {
               : rng() < 0.5
                 ? 'a'
                 : 'b';
+      if (['magic', 'riftbound'].includes(game) && m.result !== 'bye')
+        Object.assign(m, {
+          gamesA: m.result === 'a' ? 2 : m.result === 'draw' ? 1 : 0,
+          gamesB: m.result === 'b' ? 2 : m.result === 'draw' ? 1 : 0,
+          gameDraws: 0,
+        });
     });
     e.matches.push(...ms);
     validateEvent(e);
@@ -117,6 +120,8 @@ for (const game of Object.keys(CUT_RULES)) {
       .filter((m) => m.round === last)
       .forEach((m) => {
         if (!m.result) m.result = 'a';
+        if (['magic', 'riftbound'].includes(game) && !['bye', 'void'].includes(m.result))
+          Object.assign(m, { gamesA: 2, gamesB: 0, gameDraws: 0 });
       });
     validateEvent(e);
     count++;
@@ -199,7 +204,7 @@ for (const name of ['top-cut.mjs', 'swiss-core.mjs'])
     fs.readFileSync('public/' + name, 'utf8'),
   );
 console.log(
-  `PASS: ${count} checks — all 5 games / 50 players, rule tables, complete Swiss, seeded brackets, progression, final, invalid draws/double losses, empty branches and byes, monthly points unchanged, validation and shared browser/server source.`,
+  `PASS: ${count} checks — all 8 games / 50 players, rule tables, complete Swiss, seeded brackets, progression, final, invalid draws/double losses, empty branches and byes, monthly points unchanged, validation and shared browser/server source.`,
 );
 
 export { fixtures };

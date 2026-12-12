@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Avalon · Minha área</title>
+    <link rel="icon" href="/avalon-icon.svg" />
+    <link rel="stylesheet" href="/avalon-account.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/conta">
+        <img src="/avalon-icon.svg" alt="" width="32" height="38" />
+        AVALON
+      </a>
+      <nav>
+        <a href="/inicio">Início</a>
+        <a href="/jogador">Perfil e fotos</a>
+        <a href="/lojas.html?mode=organizer">Gerenciar lojas</a>
+        <a href="#myStores">Minhas lojas</a>
+        <a href="#linkAccount">Vincular jogador</a>
+        <a href="/calendario">Calendário</a>
+        <button id="signOut" type="button">Sair da conta</button>
+      </nav>
+    </header>
+    <main>
+      <section class="account-hero">
+        <p class="eyebrow">MINHA CONTA AVALON</p>
+        <h1 id="greeting">Carregando sua conta…</h1>
+        <p>Seu perfil, seus créditos e suas permissões, separados por loja.</p>
+        <p id="identity" class="muted"></p>
+        <p id="accountStatus" role="status" aria-live="polite"></p>
+      </section>
+      <section id="myStores">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">ONDE VOCÊ JOGA</p>
+            <h2>Minhas lojas e resultados</h2>
+          </div>
+          <button id="refresh" type="button">Atualizar dados</button>
+        </div>
+        <form id="filters" class="filters">
+          <label>
+            Mês
+            <input id="month" type="month" required />
+          </label>
+          <label>
+            Jogo
+            <select id="game"></select>
+          </label>
+          <label>
+            Loja
+            <select id="storeFilter">
+              <option value="">Todas as minhas lojas</option>
+            </select>
+          </label>
+          <button type="submit">Consultar</button>
+        </form>
+        <div id="myBalances" class="cards"></div>
+      </section>
+      <div class="two-columns">
+        <section id="linkAccount" class="panel">
+          <p class="eyebrow">SEU CADASTRO NA LOJA</p>
+          <h2>Vincular meu jogador</h2>
+          <p>
+            Recebeu um código da equipe? Entre na sua própria conta e cole o código para
+            vincular o cadastro e a carteira corretos.
+          </p>
+          <form id="claimForm">
+            <label>
+              Código de vínculo
+              <input
+                name="code"
+                minlength="43"
+                maxlength="43"
+                autocomplete="off"
+                required
+              />
+            </label>
+            <button class="primary" type="submit">Aceitar meu vínculo</button>
+          </form>
+          <p id="claimStatus" role="status" aria-live="polite"></p>
+          <div id="myLinks"></div>
+        </section>
+        <section class="panel">
+          <p class="eyebrow">MEU PERFIL</p>
+          <h2>Meu nome</h2>
+          <form id="profileForm">
+            <label>
+              Nome de exibição
+              <input
+                name="name"
+                minlength="2"
+                maxlength="80"
+                autocomplete="name"
+                required
+              />
+            </label>
+            <button type="submit">Salvar meu nome</button>
+          </form>
+          <p class="muted">Seu identificador continua igual quando o nome muda.</p>
+          <p id="profileStatus" role="status" aria-live="polite"></p>
+          <details>
+            <summary>Alterar minha senha</summary>
+            <form id="passwordForm">
+              <label>
+                Senha atual
+                <input
+                  name="currentPassword"
+                  type="password"
+                  autocomplete="current-password"
+                  required
+                  maxlength="128"
+                />
+              </label>
+              <label>
+                Nova senha · mínimo de 12 caracteres
+                <input
+                  name="newPassword"
+                  type="password"
+                  minlength="12"
+                  maxlength="128"
+                  autocomplete="new-password"
+                  required
+                />
+              </label>
+              <button type="submit">Alterar senha e encerrar outras sessões</button>
+            </form>
+            <p id="passwordStatus" role="status"></p>
+          </details>
+        </section>
+      </div>
+      <section class="panel" id="googleAccount">
+        <p class="eyebrow">FORMAS DE ENTRAR</p>
+        <h2>Minha conta Google</h2>
+        <p>
+          Vincule uma conta Google com o mesmo e-mail da sua conta Avalon. Seu
+          identificador, seus créditos e seus acessos às lojas permanecem os mesmos.
+        </p>
+        <button type="button" id="googleLink" disabled>
+          Vincular minha conta Google
+        </button>
+        <p id="googleLinkStatus" role="status" aria-live="polite">
+          Conferindo o vínculo…
+        </p>
+      </section>
+      <section id="management" class="panel" hidden>
+        <p class="eyebrow">ACESSO DA EQUIPE</p>
+        <h2>Vincular jogadores da minha loja</h2>
+        <p>
+          Confira quem é o jogador antes de entregar o código. O vínculo não muda o saldo
+          e não pode ser transferido por uma edição de cadastro.
+        </p>
+        <label>
+          Loja que posso gerenciar
+          <select id="managedStore"></select>
+        </label>
+        <form id="inviteForm" class="filters">
+          <label>
+            Jogador cadastrado
+            <select id="invitePlayer" required></select>
+          </label>
+          <label>
+            Carteira correspondente
+            <select id="inviteWallet">
+              <option value="">Sem carteira vinculada</option>
+            </select>
+          </label>
+          <button class="primary" type="submit">Gerar código de vínculo</button>
+        </form>
+        <p id="inviteStatus" role="status" aria-live="polite"></p>
+        <label id="codeLabel" hidden>
+          Código para entregar ao jogador
+          <textarea id="inviteCode" readonly rows="2"></textarea>
+        </label>
+        <div id="linkedPlayers"></div>
+      </section>
+    </main>
+    <footer>
+      AVALON · Contas e permissões por loja ·
+      <a href="/privacidade.html">Privacidade</a>
+    </footer>
+    <script type="module" src="/avalon-account.js"></script>
+  </body>
+</html>

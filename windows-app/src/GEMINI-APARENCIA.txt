@@ -1,0 +1,37 @@
+AVALON 2.24 — PERSONALIZAR A APARÊNCIA COM GEMINI
+
+No programa, abra Aparência > Personalizar com Gemini.
+Informe a sua chave da API Gemini e o modelo disponível para ela.
+Chaves: https://aistudio.google.com/apikey
+O modelo inicial é gemini-3.8-flash e pode ser alterado no campo Modelo.
+
+Descreva o que quer, por exemplo:
+"Quero fundo escuro, destaque roxo e dourado, texto maior e cantos arredondados."
+Clique em Gerar prévia com Gemini. Confira a proposta no painel de prévia.
+Clique em Aplicar aparência para gravar e usar o tema no Avalon.
+Desfazer última aplicação alterna entre a aparência atual e a anterior.
+Restaurar padrão claro volta à paleta original do Avalon.
+
+Personalizações suportadas: cores de fundo, painéis, textos, destaque e bordas;
+fonte Segoe UI/Arial/Tahoma/Verdana; texto de 9 a 12 pontos; cantos de 2 a 24;
+largura do menu lateral de 180 a 260. O tema afeta a janela principal, menus,
+tabelas, botões de navegação e cartões dos oito jogos.
+Janelas auxiliares mantêm seus próprios estilos. A área online mantém o estilo
+do site. Imagens, logos, estrutura de telas e funções não são geradas nesta versão.
+
+O pedido e a paleta atual são enviados diretamente ao Google pela API Gemini.
+O aplicativo não envia banco, saldos, cadastros, partidas nem fotos.
+A chave vai apenas no cabeçalho HTTPS e não é colocada no pedido ou em logs.
+O uso depende da cota, permissões e cobrança configuradas na sua conta Google.
+Não há repetição automática de solicitações com erro.
+
+Opcionalmente a chave pode ser salva com Windows DPAPI, para o usuário Windows
+atual. Temas e configuração ficam em LocalAppData/AvalonTournamentStoreManager/appearance.
+O modelo só retorna opções de aparência validadas: não executa código ou comandos.
+Contraste, cores, fontes e limites são conferidos antes de exibir a prévia.
+Se faltar internet, chave ou cota, a aparência atual é preservada.
+
+Referências da integração:
+https://aistudio.google.com/api-reference/generate-content
+https://aistudio.google.com/docs/structured-output
+https://aistudio.google.com/docs/api-key

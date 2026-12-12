@@ -1,0 +1,10 @@
+{
+  "name": "avalon-windows-native",
+  "version": "2.24.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1"
+  }
+}

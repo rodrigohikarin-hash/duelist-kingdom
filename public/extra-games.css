@@ -1,0 +1,119 @@
+.game-score-editor {
+  flex-basis: 100%;
+  min-width: 0;
+  width: 100%;
+  margin: 0.6rem 0;
+}
+.event-row:has(.game-score-editor) {
+  flex-wrap: wrap;
+}
+.game-score-editor fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  padding: 0.8rem;
+}
+.game-score-editor legend {
+  font-size: 0.9rem;
+  padding: 0 0.4rem;
+}
+.game-score-editor label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 6rem;
+  font-size: 0.9rem;
+}
+.game-score-editor input {
+  max-width: 7rem;
+}
+.game-score-editor select {
+  max-width: 14rem;
+}
+.game-score-editor input,
+.game-score-editor select {
+  font: inherit;
+  padding: 0.55rem;
+  background: var(--input, var(--surface));
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  color: var(--ink);
+}
+[data-extra-game] {
+  border: 1px solid var(--line);
+  padding: 1rem;
+  border-radius: 0.7rem;
+  margin: 1rem 0;
+}
+[data-extra-game] p,
+.extra-event-rules p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+[data-extra-game][hidden] {
+  display: none;
+}
+.game-tabs {
+  overflow-x: auto;
+}
+.extra-tiebreaks {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.extra-event-rules h3 {
+  margin-top: 0;
+}
+.entry-games a[data-world-card='magic'] {
+  --world-art: linear-gradient(135deg, #6e2043, #c49b4a);
+  --world-shade: #481a32;
+}
+.entry-games a[data-world-card='riftbound'] {
+  --world-art: linear-gradient(135deg, #124958, #4f55a8);
+  --world-shade: #0b3545;
+}
+.entry-games a[data-world-card='gundam'] {
+  --world-art: linear-gradient(135deg, #1a4568, #b2443b);
+  --world-shade: #13324d;
+}
+:root[data-game='magic'] {
+  --accent: #8e2b4f;
+  --accent-soft: #f7e5eb;
+  --accent-border: #c89baf;
+  --world-art: linear-gradient(130deg, #5e2544, #c09652);
+  --world-shade: #4c2038;
+  --world-trim: #e6c680;
+}
+:root[data-game='riftbound'] {
+  --accent: #245a7d;
+  --accent-soft: #e1edf7;
+  --accent-border: #8eaec3;
+  --world-art: linear-gradient(130deg, #165765, #5a4b8b);
+  --world-shade: #133b50;
+  --world-trim: #80dacb;
+}
+:root[data-game='gundam'] {
+  --accent: #1e526f;
+  --accent-soft: #e3edf5;
+  --accent-border: #91adbd;
+  --world-art: linear-gradient(130deg, #1d4b77, #ad403c);
+  --world-shade: #18344f;
+  --world-trim: #e8bd6a;
+}
+:root[data-game='magic'][data-theme='dark'] {
+  --accent: #efb0c6;
+  --accent-soft: #462b3a;
+  --accent-border: #8d6071;
+}
+:root[data-game='riftbound'][data-theme='dark'] {
+  --accent: #96d5ec;
+  --accent-soft: #203e53;
+  --accent-border: #52849d;
+}
+:root[data-game='gundam'][data-theme='dark'] {
+  --accent: #adcfe9;
+  --accent-soft: #263e55;
+  --accent-border: #607f9d;
+}

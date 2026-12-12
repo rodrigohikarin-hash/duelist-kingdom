@@ -1,0 +1,31 @@
+AVALON WINDOWS 2.18 — WEBSITE E SINCRONIZAÇÃO
+
+Esta atualização adiciona o cliente de internet e a sincronização manual.
+O painel web está na pasta complementar avalon-cloud. Para usar pela internet,
+é preciso configurar o banco Turso e publicar o painel com autenticação Clerk.
+O serviço de produção ainda não foi ativado nem verificado nesta entrega.
+O site anterior ChatGPT Sites não foi alterado e não serve como URL desta API.
+
+Menu Website e sincronização:
+1. Configure a URL HTTPS do novo painel e a chave gerada para sua loja.
+2. Envie a loja deste computador uma vez para inicializar os dados online.
+3. Edite pelo website e use Receber alterações do site no aplicativo.
+4. Use Verificar conexão e revisões para conferir o vínculo e os totais.
+
+Inclui produtos/estoque, clientes/créditos/extratos, jogadores, torneios e
+resultados, fidelidade, divisão e registros antigos. Rankings são recalculados
+pelos torneios recebidos. Credenciais de login não são copiadas.
+A chave é protegida pelo Windows DPAPI para o usuário Windows atual.
+Nunca envie o arquivo .protected para outra loja nem publique sua chave.
+
+O modo offline continua disponível. Não há sincronização contínua automática.
+Uma alteração simultânea nos dois lados é bloqueada; não force saldos ou apague
+extratos para resolver. Preserve o backup SQLite local e a cópia JSON online.
+O recebimento cria um backup .antes-nuvem-*.sqlite antes da aplicação transacional.
+Créditos ou estoque novos precisam de um lançamento correspondente no histórico.
+Repetir um recebimento não reaplica o saldo e não duplica créditos.
+Não há exigência de chave de ativação ou limite de torneios por jogo.
+
+Limites iniciais: payload 3 MB por loja, 20 mil linhas por tabela e até mil
+produtos por loja. Não há fusão automática de dados de lojas diferentes.
+O token online pode ser revogado no painel; isso não desativa o uso offline.

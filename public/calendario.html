@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Calendário das lojas · Avalon</title>
+    <script src="/theme.js"></script>
+    <link rel="icon" href="/avalon-icon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/avalon.css" />
+    <link rel="stylesheet" href="/calendar.css" />
+  </head>
+  <body class="calendar-page">
+    <header>
+      <a href="/" class="brand">AVALON</a>
+      <nav>
+        <a href="/">Início</a>
+        <a href="/lojas.html?mode=organizer">Minha loja</a>
+        <a href="#manage">Publicar evento</a>
+      </nav>
+    </header>
+    <main>
+      <p class="eyebrow">A COMUNIDADE TEM ENCONTRO MARCADO</p>
+      <h1>Calendário das lojas</h1>
+      <p>Torneios e encontros das lojas parceiras. Horários de Brasília.</p>
+      <form id="filters">
+        <label>
+          Mês
+          <input id="month" type="month" required />
+        </label>
+        <label>
+          Jogo
+          <select id="game">
+            <option value="">Todos os jogos</option>
+          </select>
+        </label>
+        <label>
+          Loja
+          <select id="store">
+            <option value="">Todas as lojas</option>
+          </select>
+        </label>
+        <label>
+          Tipo
+          <select id="type">
+            <option value="">Todos</option>
+            <option value="tournament">Torneios</option>
+            <option value="event">Eventos</option>
+          </select>
+        </label>
+        <button>Consultar</button>
+      </form>
+      <div class="month-nav">
+        <button id="prev" type="button">Mês anterior</button>
+        <h2 id="month-title"></h2>
+        <button id="next" type="button">Próximo mês</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <div id="calendar" class="calendar-grid" aria-label="Calendário mensal"></div>
+      <section>
+        <h2>Programação do mês</h2>
+        <div id="events" class="event-cards"></div>
+      </section>
+      <section id="manage">
+        <h2>Publique pela sua loja</h2>
+        <p>
+          Proprietários e equipe de gestão podem criar, editar, cancelar ou retirar
+          anúncios. A loja precisa ter o perfil publicado para aparecer na agenda.
+        </p>
+        <p id="manage-info"></p>
+        <form id="editor" hidden>
+          <input name="id" type="hidden" />
+          <input name="revision" type="hidden" value="0" />
+          <label>
+            Loja responsável
+            <select name="store" required></select>
+          </label>
+          <label>
+            Título
+            <input name="title" required maxlength="120" />
+          </label>
+          <label>
+            Tipo
+            <select name="type">
+              <option value="tournament">Torneio</option>
+              <option value="event">Evento</option>
+            </select>
+          </label>
+          <label>
+            Jogo
+            <select name="game"></select>
+          </label>
+          <label>
+            Data
+            <input name="date" type="date" required />
+          </label>
+          <label>
+            Horário de Brasília
+            <input name="time" type="time" required />
+          </label>
+          <label>
+            Local / endereço
+            <input name="location" required maxlength="250" />
+          </label>
+          <label class="wide">
+            Descrição
+            <textarea name="description" maxlength="3000" rows="4"></textarea>
+          </label>
+          <label class="wide">
+            Link de informações ou inscrição (HTTPS)
+            <input name="link" type="url" maxlength="1000" placeholder="https://" />
+          </label>
+          <label>
+            Situação
+            <select name="status">
+              <option value="draft">Rascunho</option>
+              <option value="published">Publicado</option>
+              <option value="cancelled">Cancelado</option>
+            </select>
+          </label>
+          <div class="actions wide">
+            <button id="save">Salvar evento</button>
+            <button id="new-event" type="button">Novo evento</button>
+          </div>
+        </form>
+        <p id="save-status" role="status" aria-live="polite"></p>
+        <div id="managed-events"></div>
+      </section>
+    </main>
+    <script type="module" src="/calendar.js"></script>
+  </body>
+</html>

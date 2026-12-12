@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tdf version="1">
+  <tournament id="exemplo-pokemon-2026-11" game="pokemon"
+    name="Copa de exemplo" location="Loja de demonstração"
+    date="2026-11-26" time="14:00" format="Standard"
+    capacity="4" rounds="1" roundMinutes="50" status="done" structure="swiss">
+    <players>
+      <player id="p1" name="Ana Santos" rankingId="ANA-01" />
+      <player id="p2" name="Bruno Lima" rankingId="BRUNO-02" />
+      <player id="p3" name="Clara Dias" rankingId="CLARA-03" />
+      <player id="p4" name="Daniel Reis" rankingId="DANIEL-04" />
+    </players>
+    <matches>
+      <match round="1" table="1" a="p1" b="p2" result="a" phase="swiss" />
+      <match round="1" table="2" a="p3" b="p4" result="draw" phase="swiss" />
+    </matches>
+  </tournament>
+</tdf>

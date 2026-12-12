@@ -1,0 +1,31 @@
+.privacy {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+.privacy h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+}
+.privacy h2 {
+  font-size: 1.2rem;
+  line-height: 1.4;
+  margin-top: 2rem;
+}
+.privacy p {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.privacy section {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+footer {
+  padding: 1.5rem 4vw;
+}
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}

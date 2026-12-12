@@ -49,13 +49,14 @@
   --accent-border: #80b8a6;
   --input: #fbfefb;
   --header: #fcfffced;
-  --world-art: url('/worlds/pokemon.svg');
+  --world-art: url('/worlds/pokemon-hoenn.svg');
   --world-shade: #123e4c;
   --world-trim: #a9e2b5;
   --world-glow: #a9d9c333;
   --radius: 14px;
 }
 :root[data-game='pokemon'][data-theme='dark'] {
+  --world-art: url('/worlds/pokemon-hoenn-dark.svg');
   --bg: #0e2028;
   --surface: #162f36;
   --surface-raised: #1f3b42;
@@ -440,13 +441,20 @@ html[data-game='onepiece'] .date-tile {
 .world-banner[aria-hidden='true']:before {
   display: none;
 }
+/* A área mais alta preserva o vulcão e as ilhas na composição do mapa. */
+html[data-game='pokemon'] .world-banner[aria-hidden='true'] {
+  min-height: clamp(240px, 32vw, 400px);
+}
 .entry-games a[data-world-card='yugioh'] {
   --card-art: url('/worlds/yugioh.svg');
   --card-accent: #a092b8;
 }
 .entry-games a[data-world-card='pokemon'] {
-  --card-art: url('/worlds/pokemon.svg');
+  --card-art: url('/worlds/pokemon-hoenn.svg');
   --card-accent: #77b9b1;
+}
+:root[data-theme='dark'] .entry-games a[data-world-card='pokemon'] {
+  --card-art: url('/worlds/pokemon-hoenn-dark.svg');
 }
 .entry-games a[data-world-card='digimon'] {
   --card-art: url('/worlds/digimon.svg');

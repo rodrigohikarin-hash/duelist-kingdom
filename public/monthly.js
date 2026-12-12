@@ -1,3 +1,7 @@
+/*
+ * Tela do ranking mensal: consulta a API e apresenta os resultados.
+ * As regras de pontuação e títulos ficam no servidor e nos módulos de lib/.
+ */
 import { MONTHLY_TIERS } from './monthly-titles.mjs';
 (function () {
   let requestVersion = 0,
@@ -31,6 +35,7 @@ import { MONTHLY_TIERS } from './monthly-titles.mjs';
           encodeURIComponent(window.kingdomStore || ''),
       );
       const data = await res.json();
+      // Ignora respostas antigas quando a pessoa troca rapidamente o mês ou o jogo.
       if (version !== requestVersion) return;
       if (!res.ok) throw new Error(data.error || 'Falha ao carregar.');
       lastData = data;
